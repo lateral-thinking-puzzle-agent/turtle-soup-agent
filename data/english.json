@@ -1,0 +1,1358 @@
+[
+  {
+    "id": 0,
+    "question": "He was killed by breakfast. Why?",
+    "answer": "A man is camping in the mountains.  He makes breakfast, then puts pepper on his food (eggs, perhaps).  The pepper makes him sneeze loudly, which starts an avalanche, which kills him.",
+    "clue": "1.Man was camping in the mountains\n2.He used pepper on his breakfast\n3.The sneeze caused by pepper led to an avalanche\n4.The avalanche resulted in his death"
+  },
+  {
+    "id": 1,
+    "question": "Passing by a window, you see two dead men in a room, with a gun and a deck of cards. Why?",
+    "answer": "You're a diver, going past a window of a sunken submarine (or ship).  The two men were in a sinking vessel; they had a gun but only one bullet.  Neither wanted to drown, so they played cards to see who would get the bullet.  The loser shot the winner (or else the winner shot himself), and then the loser drowned when the room filled up with water.",
+    "clue": "1.I am a diver.\n2.The scene takes place in a sunken submarine or ship.\n3.Only one bullet is in the gun.\n4.The men played cards to determine who would get shot.\n5.The winner of the card game was shot and the loser drowned."
+  },
+  {
+    "id": 2,
+    "question": "A man is found shot to death in the front seat of his car; a gun lies out of his reach in the back seat.  All the windows are closed and the doors are locked; there are no bullet holes anywhere in the car. Why?",
+    "answer": "The car is a convertible; the top was down.  (Or the sunroof, or something else that's neither window nor door.)  The murderer shot him and then dropped the gun into the back seat of the car.",
+    "clue": "1.The car is a convertible or has a sunroof.\n2.The murderer dropped the gun in the back seat after shooting the man."
+  },
+  {
+    "id": 3,
+    "question": "A man is sitting in a room. Another person enters, carrying a closed cardboard box, and sits down nearby. Though the first man can't see, hear, or smell the box's contents, he knows what's in the box. Why?",
+    "answer": "The man is allergic to cats, and feels the allergy symptoms coming on, so he knows the box contains a cat.",
+    "clue": "1.The man is allergic to cats.\n2.He experiences allergy symptoms.\n3.Reaction to allergens is not the same as noticing a smell consciously."
+  },
+  {
+    "id": 4,
+    "question": "There is blood on the ceiling of my bedroom. Why?",
+    "answer": "A mosquito bit me, and I swatted it when it later landed on my ceiling (so the blood is my own as well as the mosquito's).",
+    "clue": "1.Mosquito bit me.\n2.I swatted the mosquito on the ceiling.\n3.The blood is a mix of mine and the mosquito's."
+  },
+  {
+    "id": 5,
+    "question": "A woman is heating her coffee in a small microwave oven.  She puts it in for exactly two minutes.  She then opens the door, closes it, then heats her coffee for two more seconds. Why?",
+    "answer": "She opens the door and sees that the handle of her cup is facing the back of the microwave.  She then sets the oven for two more seconds so that the turntable will turn 180 degrees so that she can reach the cup-handle, to avoid burning her hand.",
+    "clue": "1.The microwave has a turntable.\n2.The cup handle was facing the back of the microwave.\n3.The woman wants to avoid burning her hand.\n4.She heats it for additional seconds to position the cup-handle for easy reach."
+  },
+  {
+    "id": 6,
+    "question": "A man tells his boss, \"Don't take your planned flight today!  I had a dream last night that if you do, your plane will crash and you'll die.\"  The boss fires the man. Why?",
+    "answer": "The man was the night watchman; he should've been on duty the previous night, not dreaming.",
+    "clue": "1.The man is a night watchman.\n2.He should have been on duty instead of sleeping."
+  },
+  {
+    "id": 7,
+    "question": "A man finishes getting dressed, lies down and dies. Why?",
+    "answer": "There is a poisonous spider in the toe of his shoe.  The last things he puts on are his shoes.  He gets bitten, feels ill, lies down on his bed, and then dies of the poison.",
+    "clue": "1.There is a poisonous spider in his shoe\n2.He gets bitten by the spider\n3.The spider bite causes him to feel ill\n4.He dies from the poison"
+  },
+  {
+    "id": 8,
+    "question": "A flash of light, a man dies.  Why?",
+    "answer": "The man is a lion-tamer, posing for a photo with his lions. The lions react badly to the flash of the camera, and the man can't see properly, so he gets mauled.",
+    "clue": "1.The man is a lion-tamer.\n2.He was posing for a photo with lions.\n3.Camera flash startled the lions.\n4.The flash affected his vision, preventing him from escaping."
+  },
+  {
+    "id": 9,
+    "question": "A man enters the elevator of a high rise apartment building, takes off one glove, and pushes the button for the tenth floor.  The next day, the same man enters the elevator, puts on one glove, and pushes the button for the tenth floor. Why?",
+    "answer": "The man is blind.  His first time in the elevator, he's wearing gloves; the elevator uses buttons that work by electrical conduction through the skin; they light up at the slightest touch, but not through a glove.  The man thus has to remove a glove to get the button to work.  But he discovers that first day that as he runs his ungloved hand over the buttons to find the tenth floor, all the buttons are activated, and the elevator stops at all the floors.  So from then on, he carries a glove with him; he puts it on when he enters the elevator, finds the right button with his gloved hand, then uses his ungloved hand to press the tenth-floor button.",
+    "clue": "1.The man is blind.\n2.Elevator buttons work by electrical conduction through the skin.\n3.Braille labels on buttons not effective in preventing accidental activation.\n4.He uses one glove to avoid activating multiple floors."
+  },
+  {
+    "id": 10,
+    "question": "An old man gets the hiccups.  Soon, he is rushed to the hospital. Why?",
+    "answer": "The man is a glassblower.  His old age has brought about a decline in his vision, so he must use shorter pipes to blow glass.  He gets the hiccups, accidentally inhales some hot vapors / molten glass and burns his mouth and throat area.",
+    "clue": "1.The man is a glassblower.\n2.His old age has caused poor vision.\n3.He uses shorter pipes due to vision decline.\n4.Hiccups caused him to inhale hot vapors/molten glass.\n5.He suffers burns in his mouth and throat area."
+  },
+  {
+    "id": 11,
+    "question": "A man is found dead outside a large building with a hole in him. Why?",
+    "answer": "The man was struck by an object thrown from the roof of the Empire State Building.",
+    "clue": "1.The man was near the Empire State Building.\n2.An object was thrown from the roof of the building.\n3.The thrown object had enough mass to penetrate the man's skull, causing his death."
+  },
+  {
+    "id": 12,
+    "question": "A man dies in his own home. Why?",
+    "answer": "His home is a houseboat and he has run out of water while on an extended cruise.",
+    "clue": "1.The man lives in a houseboat.\n2.He was on an extended cruise.\n3.He ran out of water during the cruise."
+  },
+  {
+    "id": 13,
+    "question": "If he had wanted chocolate ice cream, his brother would be alive today. Why?",
+    "answer": "A young boy is going out to play one afternoon and on his way out he stops off in the garage to check for an ice cream bar in the large chest freezer the family keeps there.  The freezer is new and almost empty as yet, so the boy has to prop himself up on the edge to reach into the bottom to find the ice cream.  He loses his balance and falls into the freezer, with the lid latching shut over him.  Right about then, his older brother arrives home from high school and asks his mom if they have any popsicles in the freezer.  She says no, but she bought some chocolate ice cream that day and he can have some of that if he wishes.  He decides he is not in the mood for chocolate ice cream and goes up to his room to listen to some music.  His brother suffocates.",
+    "clue": "1.Young boy searching for ice cream in a chest freezer\n2.Boy falls into the freezer and gets trapped\n3.Older brother asks for a popsicle but is offered chocolate ice cream\n4.Older brother doesn't check the freezer, and the younger sibling suffocates"
+  },
+  {
+    "id": 14,
+    "question": "If he'd turned on the light, he'd have lived. Why?",
+    "answer": "A man was shot during a robbery in his store one night.  He staggered into the back room, where the telephone was, and called home, dialing by feel since he hadn't turned on the light.  Once the call went through he gasped, \"I'm at the store.  I've been shot.  Help!\" or words to that effect.  He set the phone down to await help, but none came; he'd treated the telephone pushbuttons like cash register numbers, when the arrangements of the numbers are upside down reflections of each other.  The stranger he'd dialed had no way to know where \"the store\" was.",
+    "clue": "1.The man was shot during a robbery.\n2.He attempted to call for help in the dark.\n3.Telephone and cash register number arrangements are different.\n4.He accidentally dialed a stranger instead of his family."
+  },
+  {
+    "id": 15,
+    "question": "A man is found dead on the floor in the living room. Why?",
+    "answer": "The dead man was playing Santa Claus, for whatever reason; he slipped while coming down the chimney and broke his neck.",
+    "clue": "1.The man was playing Santa Claus.\n2.He slipped while coming down the chimney.\n3.He broke his neck in the fall."
+  },
+  {
+    "id": 16,
+    "question": "A man went into a restaurant, had a large meal, and paid nothing for it. Why?",
+    "answer": "The man was a famous artist.  A woman who collected autographs saw him dining; after he left the restaurant, she purchased the check that he used to pay for the meal from the restaurant manager.  The check was therefore never cashed, so the artist never paid for the meal.",
+    "clue": "1.The man is a famous artist.\n2.A woman collects autographs and wanted his.\n3.She bought the signed check from the restaurant manager.\n4.The check was never cashed, so the artist didn't pay."
+  },
+  {
+    "id": 17,
+    "question": "A U.S. Navy sailor on the deck of a cruiser noticed an explosive mine in the water directly in the path of the ship.  With no time to communicate the situation to the captain of the ship, the sailor saved the lives of the crew and the ship. Why?",
+    "answer": "The sailor grabbed the fire hose from the deck and used the force of the water from the hose to push the mine away from the hull of the ship.  The water pressure doesn't explode the mine; WWII-style mines contain magnetic sensors which make them explode on contact with a ship's hull.",
+    "clue": "1.The sailor noticed the mine directly in the ship's path\n2.There was no time to communicate with the captain\n3.The sailor used a fire hose to push the mine away\n4.WWII-style mines explode on contact with a ship's hull"
+  },
+  {
+    "id": 18,
+    "question": "As I drive to work on my motorcycle, there is one corner which I go around at a certain speed whether it's rainy or sunny.  If it's cloudy but not raining, however, I usually go faster. Why?",
+    "answer": "There's a car wash on that corner.  On rainy days, the rain reduces traction.  On sunny days, water from the car wash has the same effect.  If rain is threatening, though, the car wash gets little business and thus doesn't make the road wet, so I can take the corner faster.",
+    "clue": "1.There's a car wash on the corner.\n2.Rain and car wash water reduce traction.\n3.On cloudy, non-rainy days, the car wash receives less business.\n4.Less business at the car wash means a drier and less slippery road."
+  },
+  {
+    "id": 19,
+    "question": "A man tries to buy poison to kill his wife.  The pharmacist figures out what he's up to and finds a way to ensure that he can't kill his wife. Why?",
+    "answer": "The pharmacist gives the man a cup of coffee to drink while he's waiting.  After the man has drunk the coffee, the pharmacist says, \"There was poison in that coffee.  I'll give you the antidote if you write a signed statement that you were planning to kill your wife.  I'll keep the confession; if anything happens to your wife, I'll give it to the police.\"",
+    "clue": "1.The pharmacist senses the man's intentions.\n2.The pharmacist gives the man poisoned coffee.\n3.The antidote is offered in exchange for a signed confession.\n4.The confession will be used as evidence if the wife is harmed."
+  },
+  {
+    "id": 20,
+    "question": "A man was walking down a road when a stone lodged itself between his foot and his sandal.  He leaned against a pole and, with his head down to watch, he shook his foot to dislodge the stone.  Another man came up and broke the first man's arm in three places. Why?",
+    "answer": "The chap shaking his foot to dislodge the stone was leanig against a metal light pole.  The other fellow came along and thought that the pole had become 'live' somehow; he thought the first fellow was being electrocuted (and that the muscles in his hand had contracted and he couldn't let go).  So the second fellow rushed over and whacked the first one on the arm, hard.  He apologised for it afterwards.",
+    "clue": "1.The first man leaned against a metal light pole.\n2.The second man thought the first man was being electrocuted.\n3.The second man tried to save the first man by hitting his arm.\n4.The intention was to help, not to harm."
+  },
+  {
+    "id": 21,
+    "question": "A riverboat filled with passengers suddenly capsized, drowning most of those aboard. Why?",
+    "answer": "The boat was moving along a river when a large snake dropped onto the deck.  The passengers all rushed to the other side of the boat, thereby overturning it.",
+    "clue": "1.A large snake dropped onto the deck.\n2.Passengers rushed to the other side of the boat in panic.\n3.The boat capsized due to the sudden shift in weight."
+  },
+  {
+    "id": 22,
+    "question": "A woman walks into a small room and screams. Why?",
+    "answer": "The woman is a nun, the room is a bathroom in what is supposed to be a women-only area, and the toilet seat has been left up.",
+    "clue": "1.The woman is a nun.\n2.The room is a bathroom in a women-only area.\n3.The toilet seat has been left up."
+  },
+  {
+    "id": 23,
+    "question": "A man is found dead on a path 200 feet from a gate.  Other than his clothes, all he had with him was a stick. Why?",
+    "answer": "The gate is the starting gate of a horse race.  The man is a jockey who fell off his horse shortly after it left the gate and got run over by the rest of the horses.  The stick is his riding crop.",
+    "clue": "1.The gate is a horse race starting gate.\n2.The man was a jockey.\n3.He fell off his horse.\n4.The stick is a riding crop."
+  },
+  {
+    "id": 24,
+    "question": "A man is found dead in his parked car.  Tire tracks lead up to the car and away. Why?",
+    "answer": "The dead man was the driver in a hit-and-run accident which paralyzed its victim.  The victim did manage to get the license plate number of the car; now in a wheelchair, he eventually tracked down the driver and shot and killed him.",
+    "clue": "1.Hit-and-run accident involving the dead man\n2.Victim became paralyzed but got the license plate number\n3.Victim tracked down the driver\n4.Victim killed the driver in revenge"
+  },
+  {
+    "id": 25,
+    "question": "Two men are kidnapped and are placed in the trunk of a car.  The next morning, when the trunk is opened, one man is alive and the other is dead. Why?",
+    "answer": "One of them suffocated; the other lived by breathing the air from the spare tire in the trunk.",
+    "clue": "1.One man found the spare tire.\n2.The spare tire provided air to breathe.\n3.The other man couldn't find this source of air.\n4.Suffocation caused the death of one man."
+  },
+  {
+    "id": 26,
+    "question": "A man urinates and dies. Why?",
+    "answer": "He urinated on the third rail in the New York subway, was knocked onto the tracks by the shock, and was hit by a train and killed.",
+    "clue": "1.Man urinates on the third rail\n2.Electrical shock knocks him onto the tracks\n3.He is hit by a train\n4.The incident occurred in the New York subway"
+  },
+  {
+    "id": 27,
+    "question": "Two men are dead next to a pile of wood and a rope. Why?",
+    "answer": "The two men were bungee jumpers.  They found a secluded wooden bridge and decided to bungee off of it.  One man jumped off after being tied to  the bridge, but at the nadir of his fall, the bridge gave out.  The man who jumped landed on the ground safely since he was fairly close to the  earth, but the collapsing bridge fell on top of him.  The other man fell  along with the bridge to his death.",
+    "clue": "1.The two men were bungee jumpers.\n2.They jumped off a secluded wooden bridge.\n3.The bridge collapsed during the jump.\n4.One man survived the fall but was crushed by the bridge.\n5.The other man fell to his death alongside the bridge."
+  },
+  {
+    "id": 28,
+    "question": "A man is born in 1972 and dies in 1952 at the age of 25. Why?",
+    "answer": "He's born in room number 1972 of a hospital and dies in room number 1952.",
+    "clue": "1.The numbers 1972 and 1952 refer to room numbers, not years.\n2.He died at the age of 25, which indicates a normal timeline.\n3.The story takes place within a hospital setting."
+  },
+  {
+    "id": 29,
+    "question": "Hiking in the mountains, you walk past a large field and camp a few miles farther on, at a stream.  It snows in the night, and the next day you find a cabin in the field with two dead bodies inside. Why?",
+    "answer": "It's the cabin of an airplane that crashed there because of the snowstorm.",
+    "clue": "1.The \"cabin\" is actually an airplane cabin.\n2.A snowstorm caused the airplane to crash.\n3.The two dead bodies are from the airplane crash."
+  },
+  {
+    "id": 30,
+    "question": "A woman meets the king, cries \"Pain!\", and loses consciousness. Why?",
+    "answer": "In France, shortly after the fall of the Bastille, food shortages became a problem again.  A mob of people went to Versaille to petition the king to do something about the problem.  A small delegation was admitted to meet the king.  One woman, overcome with emotion, could only cry \"Pain\" (French for \"bread\") and faint.",
+    "clue": "1.The story takes place in France during food shortages\n2.The woman is part of a mob petitioning the king\n3.\"Pain\" means \"bread\" in French\n4.The woman is overwhelmed by emotion"
+  },
+  {
+    "id": 31,
+    "question": "Harry dropped a sugar cube in his coffee, then lifed it out intact a minute later. Why?",
+    "answer": "It was instant coffee; no water had been added yet.",
+    "clue": "1.Harry used instant coffee.\n2.No water had been added yet."
+  },
+  {
+    "id": 32,
+    "question": "Three large people try to crowd under one small umbrella, but nobody gets wet. Why?",
+    "answer": "The sun is shining; there's no rain.",
+    "clue": "1.There is no rain.\n2.The umbrella is used for shade from the sun."
+  },
+  {
+    "id": 33,
+    "question": "An ordinary woman walks on water. Why?",
+    "answer": "It's easy to walk on a lake's surface when the lake is frozen.",
+    "clue": "1.The woman is walking on a frozen lake"
+  },
+  {
+    "id": 34,
+    "question": "Amy drives her car due west for a quarter mile, without turning.  When she stops, the car is facing east. Why?",
+    "answer": "She drove the car backward.",
+    "clue": "1.Amy drove her car in reverse."
+  },
+  {
+    "id": 35,
+    "question": "Rachael and Monica have moved into a shared house with several other occupants. Monica doesn\u2019t like their new accommodation though because of the angry and aggressive cat that greeted them when they first walked in. Rachael realizes that there isn\u2019t really a problem. Why?",
+    "answer": "There is a mirror near the entrance. Monica is a cat, saw her reflection, and thought that it was another cat challenging her for territory. Rachael can cover up the mirror until Monica becomes settled, but Monica will figure it out eventually even if Rachael does nothing.",
+    "clue": "1.Monica is a cat.\n2.There is a mirror near the entrance.\n3.Monica saw her reflection and mistook it for another cat.\n4.Rachael understands the situation and can resolve it by covering the mirror."
+  },
+  {
+    "id": 36,
+    "question": "The sound of Brian\u2019s snoring is usually just annoying, but today it causes terror and panic. Why?",
+    "answer": "Brian is a bus driver.",
+    "clue": "1.Brian is a bus driver.\n2.He is snoring while on duty, causing danger to passengers and others on the road."
+  },
+  {
+    "id": 37,
+    "question": "Jason\u2019s dad couldn\u2019t keep his son from playing video games. To keep Jason from playing video games all the time, the dad grabbed a hammer and solved the problem. Now he can play video games but Jason cannot. What did the dad do?",
+    "answer": "The dad built a shelf out of Jason\u2019s reach and put the video game console up there. The dad can still reach it to play but Jason cannot.",
+    "clue": "1.The dad used a hammer to build a shelf.\n2.The shelf is out of Jason's reach.\n3.The video game console is placed on the shelf.\n4.The dad can still reach the shelf and play video games."
+  },
+  {
+    "id": 38,
+    "question": "A woman enters a large metal tube. She is overcome with fear and clenches her boyfriend\u2019s hand tightly. She is visibly shaken. Her boyfriend gently rubs her arms and speaks softly to her, but is unaffected himself. A few hours later, the woman\u2019s boyfriend tells her that it\u2019s time to go and her torment ends. What was happening to the woman?",
+    "answer": "The woman is terrified of flying but must travel to see a dying relative and this adds to her stress level. Her boyfriend does his best to comfort her during the few hours of the flight.",
+    "clue": "1.The woman has a fear of flying.\n2.They are inside an airplane.\n3.They are traveling to see a dying relative.\n4.Her boyfriend is trying to comfort her during the flight."
+  },
+  {
+    "id": 39,
+    "question": "After a night of partying with her friends, a sorority girl arrives home and finds that she cannot enter her house. She\u2019s sure that she\u2019s at the right home, but she cannot get inside. What happened that makes entering her home impossible?",
+    "answer": "Her friends took her keys away from her the night before because she had too much to drink. They ordered her an Uber to get home and kept her keys, which meant she didn\u2019t have her house key.",
+    "clue": "1.She had been drinking at the party.\n2.Her friends took her keys to be responsible.\n3.She arrived home without her house key."
+  },
+  {
+    "id": 40,
+    "question": "Every two weeks a woman sits down and writes two words on 60 sheets of paper. Why does she do this?",
+    "answer": "The woman runs her own small business with 60 employees. Every week she signs her name on their paychecks.",
+    "clue": "1.The woman is a business owner.\n2.She has 60 employees.\n3.She writes her signature on their paychecks.\n4.The paychecks are distributed every two weeks."
+  },
+  {
+    "id": 41,
+    "question": "A woman hears her name and is then taken away by two men. Later, the woman dies while under the care of many. What happened to this poor woman?",
+    "answer": "The woman had committed a murder and was determined to be guilty after a fair trial. A judge called her name, gave her the death penalty, and then two bailiffs took her out of the courtroom. Years later, she was executed while under the care and supervision of a doctor and detention officers.",
+    "clue": "1.The woman committed a murder.\n2.She was found guilty in a trial.\n3.She was sentenced to death by a judge.\n4.Two bailiffs took her away.\n5.She was executed under the supervision of a doctor and detention officers."
+  },
+  {
+    "id": 42,
+    "question": "Three kids enter a room, but only two walkout. The room is empty. Where is the third kid?",
+    "answer": "The third kid uses a wheelchair, so they roll out of the room instead of walking out.",
+    "clue": "1.The third kid uses a wheelchair.\n2.Wheelchair users don't walk but roll."
+  },
+  {
+    "id": 43,
+    "question": "Fiona entered a restaurant where a crowd of people was enjoying a meal. When the people saw Fiona they dropped their forks and fled the restaurant. What happened?",
+    "answer": "Fiona was the name of a reticulated python who escaped from the local zoo and found herself entering a crowded restaurant.",
+    "clue": "1.Fiona is a reticulated python.\n2.She escaped from the local zoo.\n3.People recognized Fiona as a dangerous snake."
+  },
+  {
+    "id": 44,
+    "question": "Several voices were heard coming from the other room. There was a lot of commotion however when the room was checked there was only one person inside. What\u2019s going on?",
+    "answer": "The other voices were coming from a TV.",
+    "clue": "1.There is a TV in the room.\n2.The TV was turned on and playing a program with multiple voices.\n3.The person in the room was not interacting with others, but watching the TV."
+  },
+  {
+    "id": 45,
+    "question": "A man is sitting in a dark room having a great time. Suddenly, he stops breathing and can't speak. In a matter of moments, his breathing and ability to speak come back to him. What happened?",
+    "answer": "The man is in a movie theater enjoying his new favorite movie. He takes a drink of his favorite soda and begins to choke on an ice cube. This prevents him from breathing or speaking momentarily. Soon the ice melts and the man is able to breathe and speak again.",
+    "clue": "1.The man is in a movie theater.\n2.He is drinking soda with ice cubes.\n3.He chokes on an ice cube, causing temporary difficulty in breathing and speaking.\n4.The ice cube melts, allowing him to breathe and speak again."
+  },
+  {
+    "id": 46,
+    "question": "A man walks up to a cactus, looks at a piece of paper pinned there, and kills himself.  Why?",
+    "answer": "The man has been wandering lost in the desert. He fears he has been walking in circles. To test this, he pins a blank piece of paper to a cactus and sets off walking. When he encounters the paper again, his fears are confirmed and he knows he will never find his way out.",
+    "clue": "1.The man is lost in the desert.\n2.He pins a paper to the cactus as a test to see if he's walking in circles.\n3.He finds the paper again, confirming his fears.\n4.He loses hope and takes his own life."
+  },
+  {
+    "id": 47,
+    "question": "A man with a knapsack is found dead in a desert. How did he die?",
+    "answer": "His knapsack is a parachute knapsack, and it malfunctioned.",
+    "clue": "1.The man had a parachute knapsack.\n2.The parachute malfunctioned."
+  },
+  {
+    "id": 48,
+    "question": "A shadow covers Tokyo. Five seconds later New York is in blood. What happened?",
+    "answer": "A fly was flying on a map, when a man kills the fly once it was on New York",
+    "clue": "1.The events take place on a map.\n2.A fly was involved.\n3.The \"shadow\" and \"blood\" are symbolic.\n4.A person caused the situation by killing the fly."
+  },
+  {
+    "id": 49,
+    "question": "A man drives down the highway at 55 miles per hour.  He passes three cars going 60 miles per hour, then gets pulled over by a police officer and is given a ticket. Why?",
+    "answer": "The man was driving the wrong way on a one way street.",
+    "clue": "1.The man was driving in the wrong direction.\n2.The highway is a one-way street."
+  },
+  {
+    "id": 50,
+    "question": "Two brothers are involved in a murder.  Though it's clear that one of them actually committed the crime, neither can be punished. Why?",
+    "answer": "One of the brothers (A) confesses to the murder.  At his trial, his brother (B) is called as the only defense witness; B immediately confesses, in graphic detail, to having committed the crime.  The defense lawyer refuses to have the trial stopped, and A is acquitted under the \"reasonable doubt\" clause.  Immediately afterward, B goes on trial for the murder; A is called as the only defense witness and he confesses.  B is declared innocent; and though everyone knows that one of them did it, how can they tell who?  Further, neither can be convicted of perjury until it's decided which of them did it...  I don't know if that would actually work under the US legal system, but someone else who heard the story said that his father was on the jury for a very similar case in New York some years ago.  Mark Brader points out that the brothers might be convicted of conspiracy to commit perjury or to obstruct justice, or something of that kind.",
+    "clue": "1.Both brothers confess to the crime\n2.Each brother is the only defense witness in the other's trial\n3.Acquitted under \"reasonable doubt\" clause\n4.Possible charges of conspiracy to commit perjury or obstruct justice"
+  },
+  {
+    "id": 51,
+    "question": "A man in uniform stands on the beach of a tropical island.  He takes out a cigarette, lights it, and begins smoking.  He takes out a letter and begins reading it.  The cigarette burns down between his fingers, but he doesn't throw it away.  He cries. Why?",
+    "answer": "He is a guard/attendant in a leper colony.  The letter (to him) tells him that he has contracted the disease.  The key is the cigarette burning down between his fingers -- leprosy is fairly unique in killing off sensory nerves without destroying motor ability.",
+    "clue": "1.The man is a guard/attendant in a leper colony.\n2.He receives a letter informing him he has contracted the disease.\n3.Leprosy causes loss of sensory nerves, explaining why he doesn't feel the burning cigarette."
+  },
+  {
+    "id": 52,
+    "question": "A man takes a two-week cruise to Mexico from the U.S.  Shortly after he gets back, he takes a three-day cruise which doesn't stop at any other ports.  He stays in his cabin all the time on both cruises.  As a result, he makes $250,000. Why?",
+    "answer": "He's a smuggler.  On the first cruise, someone brings the contraband to his cabin, and he hides it in an air conditioning duct.  Returning to the U.S., he leaves without the contraband, and so passes through customs with no trouble.  On the second trip, he has the same cabin on the same ship.  Because it doesn't stop anywhere, he doesn't have to go through customs when he returns, so he gets the contraband off safely.",
+    "clue": "1.The man is a smuggler\n2.Contraband is hidden in an air conditioning duct\n3.No customs check on the second trip\n4.Same cabin used on both cruises"
+  },
+  {
+    "id": 53,
+    "question": "A man is killed on a train.  He is found to have written \"elf\" on the floor in his own blood. Why?",
+    "answer": "Attached to the train was a caboose with a safe carrying a shipment of jewels.  The victim, Schmidt, was the conductor guarding the shipment; he had robbed the safe himself, and had an accomplice traveling on the train under a false name to remove the loot.  The accomplice killed Schmidt to keep his share.  Schmidt didn't know the accomplice's false name, so he wrote the killer's berth number, 11.  For greater clarity he spelled out the number as a word -- in his native German.  (In the original story he didn't want \"11\" to be misread as two parallel lines, but Germans don't write \"1\" as a straight line.) This arguably belongs in section 2 for double meaning, but the double-meaninged word here is explicitly called out, so I'm going to leave it in section 1 for now.",
+    "clue": "1.Schmidt was guarding a shipment of jewels.\n2.The victim robbed the safe with an accomplice.\n3.Accomplice had a false name and was on the train.\n4.Schmidt wrote \"elf\" (11 in German) indicating the killer's berth number.\n5.He wrote it in German to avoid confusion with parallel lines."
+  },
+  {
+    "id": 54,
+    "question": "Four people are on a grass-covered island.  A fire burns from one end of the island to the other, but no one gets severely burnt. Why?",
+    "answer": "The fire is slow moving and the four are able to \"back burn\" by  starting a new fire on the other side of them. When an area is burnt off, they can safely stand on the burnt patch, as it now contains no fuel for the grass fire.",
+    "clue": "1.The fire is slow moving\n2.The four people use the \"back burn\" technique\n3.They stand on the burnt patch to avoid getting burnt"
+  },
+  {
+    "id": 55,
+    "question": "A man opens his mouth and dies shortly afterwards. Why?",
+    "answer": "He annoyed the mafia several hours ago; he's now underwater and wearing cement Reeboks.  (\"Style is everything, and cement Reeboks sure are stylish.\")",
+    "clue": "1.The man had annoyed the mafia\n2.He was underwater with cement shoes\n3.Mafia is known for such unique methods of punishment"
+  },
+  {
+    "id": 56,
+    "question": "Abel walks out of the ocean.  Cain asks him who he is, and Abel answers.  Cain kills Abel. Why?",
+    "answer": "Abel is a prince of the island nation that he landed on.  A cruel and warlike prince, he waged many land and naval battles along with his father the king.  In one naval encounter, their ship sank, the king died, and the prince swam to a deserted island where he spent several months building a raft or small boat.  In the meantime, a regent was appointed to the island nation, and he brought peace and prosperity.  When Prince Abel returned to his kingdom, Cain (a native fisherman) realized that the peace of the land would only be maintained if Abel did not reascend to his throne, and killed the prince (with a piece of driftwood or some other impromptu weapon).",
+    "clue": "1.Abel is a prince of the island nation.\n2.Abel and his father were cruel and warlike rulers.\n3.Abel was presumed dead after a naval battle.\n4.A peaceful regent took over in Abel's absence.\n5.Cain is a native fisherman worried about the peace of the land.\n6.Cain killed Abel to maintain the newfound peace."
+  },
+  {
+    "id": 57,
+    "question": "A man is riding a subway.  He meets a one-armed man, who pulls out a gun and shoots him. Why?",
+    "answer": "Several men were shipwrecked together.  They agreed to survive by eating each other a piece at a time.  Each of them in turn gave up an arm, but before they got to the last man, they were rescued.  They all demanded that the last man live up to his end of the deal.  Instead, he killed a bum and sent the bum's arm to the others in a box to \"prove\" that he had fulfilled the bargain.  Later, one of them sees him on the subway, holding onto an overhead ring with the arm he supposedly cut off; the other realizes that the last man cheated, and kills him.",
+    "clue": "1.All the men were shipwrecked and agreed to survive by sacrificing one arm each.\n2.The last man didn't fulfill the deal and sent a bum's arm instead.\n3.One of the men recognized the last man still having the arm he was supposed to give up.\n4.The one-armed man determined that the last man cheated and decides to take revenge."
+  },
+  {
+    "id": 58,
+    "question": "Mr. H meets Mr. X in a hotel bar; after a heated discussion, they leave the bar and head upstairs.  Partway up the stairs, Mr. X clutches his chest, then punches Mr. H in the face. Why?",
+    "answer": "Mr. H and his new wife are in the hotel for their honeymoon.  Mrs. H is upstairs in their suite; Mr. H has stopped for a drink.  In the bar he strikes up a conversation with a complete stranger, Mr. X, who turns out to be a hypnotist.  Mr. H claims he can't be hypnotized; a heated discussion ensues, after which Mr. X hypnotizes Mr. H, telling Mr. H to kill his wife.  (Mr. X intends to stop Mr. H before he actually commits the crime.)  They head for the honeymoon suite, but partway up the stairs Mr. X has a heart attack; he punches Mr. H in an attempt to end the trance before Mr. X dies.",
+    "clue": "1.Mr. H is on his honeymoon with his wife.\n2.Mr. X is a hypnotist.\n3.Mr. H was hypnotized to kill his wife.\n4.Mr. X intended to stop Mr. H before the crime.\n5.Mr. X has a heart attack on the stairs.\n6.Punching Mr. H was an attempt to end the trance."
+  },
+  {
+    "id": 59,
+    "question": "A woman lies dead in the street near a car. Why?",
+    "answer": "She was on a motorcycle, and her long hair got caught on the car's antenna.  It ripped out part of her scalp and she bled to death. Andreas says this is also based on an actual accident.",
+    "clue": "1.Woman was riding a motorcycle\n2.Her long hair got caught on the car's antenna\n3.Scalp injury caused her to bleed to death\n4.Based on an actual accident"
+  },
+  {
+    "id": 60,
+    "question": "Two men are digging a trench.  They look at each other and start to argue.  They make a phone call.  One man leaves for home and the other angrily continues to dig. Why?",
+    "answer": "The two men started at opposite ends of the trench, digging toward each other.  Instead of meeting up, though, they pass each other, meaning that one man dug at a skewed angle, or started at the wrong place.  They call their supervisor, who tells them that one man was right and the other must re-dig his half in the right place.",
+    "clue": "1.The two men started digging at opposite ends of the trench.\n2.They were supposed to meet in the middle.\n3.One man dug at a skewed angle or started in the wrong place.\n4.They called their supervisor for clarification.\n5.Supervisor confirmed one man was right, and the other needed to correct his work."
+  },
+  {
+    "id": 61,
+    "question": "A very rich man hires a poor man to clean one wing of his extravagant domicile. The poor man, wanting to impress his new boss, cleans the entire house. Soon after, the man quits his job. Why?",
+    "answer": "The poor man is hired by Aladdin to clean his palace.  Aladdin only wants the man to clean part of the palace because he does not wish anyone to enter his bedroom, where he keeps the magic lamp.  The poor man meticulously scrubs the palace from head to toe, and rubs the magic lamp in the process.  The djinn appears; the poor man wishes for riches, and no longer needs the job.",
+    "clue": "1.The rich man is Aladdin.\n2.The magic lamp is in the bedroom.\n3.The poor man accidentally rubs the magic lamp while cleaning.\n4.The poor man wishes for riches from the djinn.\n5.No longer in need of the job due to newfound wealth."
+  },
+  {
+    "id": 62,
+    "question": "A woman opens an envelope and dyes. Why?",
+    "answer": "Should be done orally; the envelope is an envelope of dye, and she's dying some cloth, but it sounds like \"opens an envelope and dies\" if said out loud.",
+    "clue": "1.The word \"dyes\" is a homophone for \"dies.\"\n2.She is working with dye for cloth.\n3.The situation is a play on words, not a life-threatening event."
+  },
+  {
+    "id": 63,
+    "question": "He was killed because of poor eyesight. Why?",
+    "answer": "He was a referee who made a poor call.  He was burned to death by fans reflecting sunlight from their slick-covered game programs.  I suppose this is theoretically possible, but it's rather silly and far-fetched, like most of the stories from that collection; I may not keep it on the list.",
+    "clue": "1.He was a referee.\n2.Made a poor call due to poor eyesight.\n3.Fans used game programs to reflect sunlight.\n4.Cause of death was burning.\n5.The story is considered far-fetched and potentially fictional."
+  },
+  {
+    "id": 64,
+    "question": "A newspaper reported that Jacques Dubois finished first in a race held in France.  His average speed was given, correctly, as 19,475 km/hour. Why?",
+    "answer": "In European numbers, the comma is used the same way Americans use a decimal point.  The man thus (Americans would say) ran 19.475 km/hour, which is a pretty good speed at which to run a standard-length (42.195 km) marathon.  I assume most Europeans seeing this item would ask \"So where's the puzzle?\", but it might be a good puzzle for Americans.",
+    "clue": "1.European numbers use commas as decimal points\n2.Jacques Dubois is a marathon runner\n3.The race took place in France, where the European number system is used"
+  },
+  {
+    "id": 65,
+    "question": "A man shoots himself, and dies. Why?",
+    "answer": "The man is a heroin addict, and has contracted AIDS by using an infected needle.  In despair, he shoots himself up with an overdose, thereby committing suicide.",
+    "clue": "1.The man is a heroin addict.\n2.He contracted AIDS through an infected needle.\n3.He intentionally overdosed as a means of suicide."
+  },
+  {
+    "id": 66,
+    "question": "At the bottom of a large hill, more than 50 cars are involved in an accident. Some of the cars are overturned and others are resting on top of other cars. The pile-up is so large that a few military vehicles and a fire truck are also involved in the crash. What happened to cause this big accident?",
+    "answer": "The cars, trucks, and other vehicles are toys being played with by a toddler.",
+    "clue": "1.The vehicles are toys\n2.A toddler is playing with them\n3.The \"accident\" is a result of the child's imagination and play"
+  },
+  {
+    "id": 67,
+    "question": "Max\u2019s Trucking Company has been delivering goods to and from local businesses for years. Max\u2019s business is steady and his trucks drive the same routes and roads every day without any trouble. This year, Max decided to start delivering and receiving goods on Christmas Day as a way to earn additional money. When Christmas Day finally came, Max sent a few drivers out to do business with those companies that chose to remain open. Later that day, Max received a call that one of his delivery drivers had struck a bridge and severely damaged the truck. How could this happen if the drivers have always used the same route without any previous problems?",
+    "answer": "On Christmas Day, many of the local businesses that contract with Max\u2019s company had shut down for the day. Having made a final delivery, and not receiving any new goods to transport, this particular truck was empty. When returning to headquarters the empty truck had a higher profile and struck the bridge on the way back.",
+    "clue": "1.Christmas Day is an exception to usual business days\n2.The truck was empty after making its final delivery\n3.The empty truck had a higher profile than when loaded\n4.The higher profile caused the truck to strike the bridge"
+  },
+  {
+    "id": 68,
+    "question": "A man kisses his daughter, then regrets it. Why?",
+    "answer": "The man is King Midas.",
+    "clue": "1.The man is King Midas.\n2.King Midas has a golden touch."
+  },
+  {
+    "id": 69,
+    "question": "Little Susie was told by her parents to never open the basement door. Why?",
+    "answer": "Susie lived in the basement and her parents had never let her out.",
+    "clue": "1.Susie lives in the basement.\n2.Her parents keep her confined there."
+  },
+  {
+    "id": 70,
+    "question": "A man is seated on an airplane. He sees his friend board the plane and greets him. He is immediately arrested. Why?",
+    "answer": "He said, \u201cHi, Jack!\u201d",
+    "clue": "1.The man greeted his friend by saying \"Hi, Jack!\"\n2.The phrase \"Hi, Jack!\" sounds like \"hijack,\" causing a misunderstanding and leading to the arrest."
+  },
+  {
+    "id": 71,
+    "question": "A man finds his wife dead and a stranger in the room. Why?",
+    "answer": "His wife died in childbirth.",
+    "clue": "1.His wife was pregnant.\n2.The stranger is a midwife or medical professional.\n3.She died during childbirth."
+  },
+  {
+    "id": 72,
+    "question": "Mr. Box drove up to the house where Mr. Door lived carrying a box in his hand. He was smiling as he rang the doorbell. When Mr. Door opened the door, Mr. Boxs smile melted away. Mr. Box took out a gun and shot Mr. Door. Why?",
+    "answer": "Mr. Box and Mr. Door had been in the navy together years ago. They had both been on a ship that had shipwrecked in the Pacific. A group of men had survived on a liferaft but didnt have any food. Mr. Door was a navy doctor. He suggested that he would amputate each of their left arms for food. There was, however, no other doctor available to amputate Mr. Doors arm. To make it fair, Mr. Door promised that when they were back home again, he would have his arm amputated also. Mr. Door had sent Mr. Box an arm in the mail. Mr. Box assumed it was Mr. Doors arm, but when Mr. Box visited Mr. Door and saw that he still had both of his arms, he became very angry that Mr. Door had not followed through on his side of the bargain and shot him.",
+    "clue": "1.Mr. Box and Mr. Door were navy colleagues\n2.They survived a shipwreck together\n3.Mr. Door, a navy doctor, suggested amputating each survivor's left arm for food\n4.Mr. Door promised to amputate his arm later, but he didn't\n5.Mr. Box received an arm in the mail, assuming it was Mr. Door's\n6.Mr. Box realized Mr. Door didn't keep his promise when he saw both his arms intact"
+  },
+  {
+    "id": 73,
+    "question": "Tom and Mary are thirsty for some peach juice. Mary says that she wants two glasses of juice, and Tom wants just one. When the waiter comes, Tom orders five glasses of peach juice. Tom takes the three glasses off of the waiters tray and tells him to take the others back; he doesnt want them. Why did he order five glasses?",
+    "answer": "Tom has a speech impediment. He cant pronounce the letter r. He orders five glasses because it does not require him to say the letter r.",
+    "clue": "1.Tom has a speech impediment.\n2.He can't pronounce the letter \"r.\"\n3.Ordering five glasses avoids saying the letter \"r.\""
+  },
+  {
+    "id": 74,
+    "question": "There's a flash of light, and a man dies. Why?",
+    "answer": "The man is struck by lightning.",
+    "clue": "1.A flash of light is often associated with lightning\n2.Lightning can be deadly"
+  },
+  {
+    "id": 75,
+    "question": "A man is lying drowned in a dead forest. Why?",
+    "answer": "He was scuba diving when a firefighting plane landed nearby and filled its tanks with water, sucking him in.  He ran out of air while the plane was in flight; then the water, with him in it, was dumped onto a burning forest.",
+    "clue": "1.The man was scuba diving.\n2.A firefighting plane landed nearby.\n3.He was sucked into the plane's water tanks.\n4.The plane dumped the water on a burning forest.\n5.He ran out of air during the flight."
+  },
+  {
+    "id": 76,
+    "question": "A man meets a one armed man on a subway, who pulls a gun and shoots him. Why?",
+    "answer": "These two men, along with several others, were shipwrecked on a desert island and had run out of food.  The men agreed that they needed to eat their arms to survive, but that it if one person had to lose his arm to save them, they should all lose their arms.  The men were rescued before the last man's arm was eaten; this man ran away before he could be caught and forced to give up his arm.  However, he bumped into one of the other survivors in the subway one day, who killed him for not living up to his end of the bargain.",
+    "clue": "1.Both men were shipwrecked survivors\n2.They agreed to eat their arms to survive\n3.The man who was shot didn't lose his arm\n4.The one-armed man felt betrayed and sought revenge"
+  },
+  {
+    "id": 77,
+    "question": "A man dies of thirst in his own home. Why?",
+    "answer": "His home is a houseboat, and he has run out of water while on an extended cruise.",
+    "clue": "1.The man lives in a houseboat.\n2.He is on an extended cruise.\n3.He has run out of fresh water."
+  },
+  {
+    "id": 78,
+    "question": " There is a cabin in the woods. There are no footprints around the cabin. There are seven people inside that are all dead. They all died at the same time. There is no one else in the cabin. How did the people die? ",
+    "answer": "It's an airplane cabin. They crashed in the woods.",
+    "clue": "1.The cabin is an airplane.\n2.The airplane crashed in the woods."
+  },
+  {
+    "id": 79,
+    "question": "A woman tells her children to do something, but just one boy obeys.  The woman says something to him, and he stomps away, sits down, and sulks. Why?",
+    "answer": "The woman is playing a game of \"Simon Says\" with her children.",
+    "clue": "1.They are playing \"Simon Says.\"\n2.Only one child obeyed because he followed the game's rules.\n3.The woman gave a command that didn't start with \"Simon says,\" so the boy realized he made a mistake.\n4.The boy gets upset for not realizing the game's rule earlier."
+  },
+  {
+    "id": 80,
+    "question": "A woman tries to drop a man into the ocean -- by his own request -- but when she tries, he blows back in. Why?",
+    "answer": "The man has been cremated.  The woman is his wife.  Before his death, he requested that his ashes be scattered on the ocean.  But it's a windy day, and his ashes blow back on the boat.",
+    "clue": "1.The man has been cremated.\n2.The woman is his wife.\n3.He requested his ashes to be scattered on the ocean.\n4.It's a windy day."
+  },
+  {
+    "id": 81,
+    "question": "Glass breaks, and George and Gracie are dead. Why?",
+    "answer": "George and Gracie are goldfish; their tank broke.",
+    "clue": "1.George and Gracie are goldfish.\n2.The glass that broke was their tank."
+  },
+  {
+    "id": 82,
+    "question": "Mr. Black asks for tea and gets $5,000.  Then he asks for eyes, but Mrs. White can't give him any. Why?",
+    "answer": "Mr. Black is a contestant on the game show Wheel of Fortune.",
+    "clue": "1.Mr. Black is a game show contestant.\n2.The game includes wordplays and cash prizes.\n3.\"Tea\" and \"eyes\" refer to the letters \"T\" and \"Y\" in the context of the game.\n4.Mrs. White is the host or another contestant who cannot provide the requested letter."
+  },
+  {
+    "id": 83,
+    "question": "A woman is watching a movie. Suddenly she hears a lot of explosions and people screaming outside. Then there is silence. The woman turns off the TV and goes to sleep. Why?",
+    "answer": "It was New Year's Eve. The woman waited until everyone had finished celebrating and then went to bed.",
+    "clue": "1.It is New Year's Eve\n2.Explosions and screams are from people celebrating\n3.She waits for the celebration to end before sleeping"
+  },
+  {
+    "id": 84,
+    "question": "Michael is in prison. One day, he has luch, goes to prison courtyard for a while and finally visits the library. At dusk, out of the reach of the security cameras, he changes his clothes. He then goes through the door to leave the prison, without being caught.  Why?",
+    "answer": "Michael worked as a guard in the prison.",
+    "clue": "1.Michael is a prison guard\n2.Security cameras had blind spots\n3.He was not an inmate trying to escape"
+  },
+  {
+    "id": 85,
+    "question": "Paul comes home tired. He goes to his room and turns off the light to sleep. After a while, feeling uneasy, he turns on the light and looks around. He turns the light back off and tries to sleep again. After repeating this several times, he takes a look under his bed and finds a dead body.  Why?",
+    "answer": "A thief was stealing from Paul's home. When Paul arrived home, the thief hid under the bed. The tension became too much and the thief suffered a sudden heart attack Paul was unable to sleep due to the ticking of the thief's wristwatch.",
+    "clue": "1.A thief was in Paul's home.\n2.Thief hid under the bed when Paul arrived.\n3.Thief suffered a sudden heart attack.\n4.Paul was disturbed by the ticking of the wristwatch."
+  },
+  {
+    "id": 86,
+    "question": "Oscar was sitting reading his newspaper, when he heard a noise. When he realized what had happened, he bitterly regretted not having caught the taxi in time. Shortly afterwards, he committed suicide. Why?",
+    "answer": "Oscar was broke. He was a miniature car models collector and, to solve his economic problems, he was going to sell his most valuable car. He had been cleaning it and did not put it down on the table properly when he finished. When he sat down and began to read his newspaper, he heard how it fell off the table. He could not catch it in time before it crashed into the floor.",
+    "clue": "1.Oscar was broke.\n2.He was a miniature car models collector.\n3.He intended to sell his most valuable car to solve his financial issues.\n4.The noise was the car falling off the table and crashing.\n5.He couldn't catch the car in time, destroying its value."
+  },
+  {
+    "id": 87,
+    "question": "When Martin woke up that morning, he was surprised to see the door open. As soon as he crossed the threshold he got beheaded. Why?",
+    "answer": "Martin was a canary that had been living in his cage for four months. Silvester - a cat - was waiting for his opportumity to catch Martin and eat him. When their owner left the cage door open by mistake Martin flew out of it and Silvester bit off his small head.",
+    "clue": "1.Martin is a canary.\n2.Silvester is a cat.\n3.Their owner accidentally left the cage door open.\n4.Silvester was waiting for an opportunity to catch Martin."
+  },
+  {
+    "id": 88,
+    "question": "A car driver causes an accident when he crashes into a bike, as he was making an unexpected turn at a crossroad. When the policemen arrive, another man gets arrested. The one who was driving is carried home. Why?",
+    "answer": "The driver was receiving driving lessons and his instructor told him to make an incorrect turn at a crossroad, crashing into a bike. The policemen considered the driving instructor to be responsible for the accident so they arrested him and took the learner home.",
+    "clue": "1.The car driver is a learner.\n2.The driving instructor gave wrong instructions.\n3.The instructor is held responsible for the accident."
+  },
+  {
+    "id": 89,
+    "question": "A woman - at work - is going downstairs, when suddenly there is a blackout. In that very moment she realizes that her husband is about to die. Why?",
+    "answer": "The woman worked as an electrician at a hospital and she knew that the emergency generators were broken. He husband had had a car crash and he was at that hospital, connected to a machine that kept him alive. When the blackout happened she knew that her husband couldn't be breathing by himself and therefore that he was dying.",
+    "clue": "1.The woman is an electrician at a hospital.\n2.The emergency generators are broken.\n3.Her husband is in the hospital, depending on a machine to breathe.\n4.The blackout causes the machines to stop working, leading to her husband's death."
+  },
+  {
+    "id": 90,
+    "question": "A woman is at home, sad, and watching the street through her window. Soon after she jumps out of it. Just in that precise moment, she hears the telephone ringing and regrets jumping. Why?",
+    "answer": "After a nuclear catastrophe, the woman thought that she was the only person alive and decided to put an end to her life. When the telephone rang she realized that she was not alone. But it was too late for her.",
+    "clue": "1.Nuclear catastrophe occurred.\n2.Woman thought she was the last person alive.\n3.Telephone ringing indicates there are other survivors."
+  },
+  {
+    "id": 91,
+    "question": "A businessman witnesses a kidnapping. However, when he tells the police, they do not believe him. Why?",
+    "answer": "After leaving the dentist, the witness was unable to speak properly, since he had numb mouth. The policemen thought that the man was drunk and did not believe a word he said.",
+    "clue": "1.Businessman had a dental procedure.\n2.His mouth was numb, affecting his speech.\n3.Police mistook his slurred speech for drunkenness."
+  },
+  {
+    "id": 92,
+    "question": "A guy goes into a drugstore and leaves shortly after with the money from the cash register. The drugstore owner calls the Police Station and, some time later, a police officer recovers the money and takes the guy away. That evening the three people go to the police station to report a theft. Why?",
+    "answer": "The guy was the drugstore owner's son. His car had been stolen and he had an important exam. He had been to the drugstore to ask his mother for some money so he could take a taxi. In addition to this, the mother called her husband - who was a police officer - and asked him to bring their son to the exam. He did, and since the son did not need the money any more, he gave it back to his father, who returned it to the mother. At the end of the day, the whole family reported the car theft.",
+    "clue": "1.The guy is the drugstore owner's son.\n2.The drugstore owner's husband is a police officer.\n3.The son needed money for a taxi due to a stolen car.\n4.The son had an important exam.\n5.The police officer returned the money to the drugstore owner.\n6.The family went to report the car theft together."
+  },
+  {
+    "id": 93,
+    "question": "Two men are beating each other up and both of them suddenly fall to the floor. Why?",
+    "answer": "The daughter of one of the boxers had been kidnapped and she would be killed if her father won the fight. At the end of the fight, the boxer's opponent fainted and the other boxer - in order not to win the match - threw himself to the floor.",
+    "clue": "1.The daughter of one of the boxers is kidnapped.\n2.The kidnappers threaten to kill the daughter if her father wins the fight.\n3.Both boxers are aware of the situation.\n4.The opponent faints, prompting the father to throw himself to the floor to avoid winning."
+  },
+  {
+    "id": 94,
+    "question": "A couple find a man's corpse on the beach. The corpse is under an umbrella and has a knife on his back. There are no signs of violence and no traces of blood. The autopsy reveals that the man died of natural causes. Why?",
+    "answer": "The man, who had a tattoo of a knife on his back, died of a heart attack.",
+    "clue": "1.The \"knife\" is actually a tattoo.\n2.The man died of a heart attack (natural causes).\n3.No real violence occurred."
+  },
+  {
+    "id": 95,
+    "question": "Tim is sailing his boat when his watch falls overboard. He is a great diver. However, he does not manage to retrieve the watch. Why?",
+    "answer": "Tim was sailing on the Dead Sea. Due to the high salt concentration, he couldn't dive deep enough to get his watch back.",
+    "clue": "1.Tim was sailing on the Dead Sea.\n2.High salt concentration in the Dead Sea affects diving.\n"
+  },
+  {
+    "id": 96,
+    "question": "Tony ran out of the building, carrying two bags. Another man ran after him, shouting and waving knives. Why?",
+    "answer": "Tony was shopping in the store, he spent a lot of money, so the shop workers decided to give him a gift: a set of kitchen knives. Tony was in a hurry so he ran to his car, forgetting about it. The worker noticed this and ran after Tony to give him the gift.",
+    "clue": "1.Tony was shopping in the store.\n2.Tony spent a lot of money in the store.\n3.The shop workers decided to give Tony a gift.\n4.The gift was a set of kitchen knives.\n5.Tony forgot about the gift and hurried to his car.\n6.The worker wanted to give him the gift, so he chased Tony with the knives."
+  },
+  {
+    "id": 97,
+    "question": "When the priest stopped talking, Bobby died. Why?",
+    "answer": "Bobby was a little hamster who had come to the church along with Tom, his 9-year-old owner. When the priest was speaking in front of the believers, the little hamster escaped from the child's lap and went to the altar. When the priest finished speaking and headed towards his chair, he did not see Bobby and crushed him with his foot.",
+    "clue": "1.Bobby is a hamster.\n2.Tom is Bobby's 9-year-old owner.\n3.Bobby escaped from Tom's lap during the sermon.\n4.The priest accidentally stepped on Bobby."
+  },
+  {
+    "id": 98,
+    "question": "A man comes breathless out of a house, closes the door and goes quickly down stairs. Then he walks two blocks to get to another house, enters and breathes relieved. Why?",
+    "answer": "The man had just moved. He arrived to his new home with the last boxes and he breathed a sigh of relief because he had finished.",
+    "clue": "1.The man had recently moved.\n2.He was carrying the last boxes.\n3.He was relieved because the moving process was complete."
+  },
+  {
+    "id": 99,
+    "question": "A woman went on vacation and asked a friend to look after her cat. A week later, 8 cats were running around the apartment! Why?",
+    "answer": "The next day this cat ran away, and the friend had to start looking for it. Since he did not know the cat very well, he had to keep all the similar cats that he had seen and wait for the friend who was supposed to identify the right pet.",
+    "clue": "1.The cat ran away.\n2.The friend didn't know the cat well enough.\n3.He kept all similar cats he found.\n4.The woman would later identify her pet."
+  },
+  {
+    "id": 100,
+    "question": "A man and a woman got married. After the wedding they abandoned all their activities, that were bringing them money, and only had fun. As a result, in three years they became millionaires. Why?",
+    "answer": "Before the wedding, they were billionaires. Therefore during these three years they spent a lot of money and as a result became millionaires.",
+    "clue": "1.Before the wedding, they were billionaires.\n2.They spent a significant amount of money during these three years."
+  },
+  {
+    "id": 101,
+    "question": "John was walking along the snow-covered field. When he came to a lonely tree, he saw the corpse of a man hanging on the tree. He died the last night from strangulation, but there were no traces around him, except John's ones. Why?",
+    "answer": "The hanged man was a skydiver. His parachute was entangled and caught on branches of the tree.",
+    "clue": "1.The man was a skydiver.\n2.His parachute got entangled in the tree.\n3.The lack of other traces is due to the man's fall from the sky directly onto the tree."
+  },
+  {
+    "id": 102,
+    "question": "The man was walking along the rails and suddenly he saw a train coming towards him. Then he ran like hell to meet the approaching train. Why?",
+    "answer": "The man was in a tunnel and, in order to save his own life, he had to run along the rails to meet the train. When the tunnel was over, he was able to jump off the rails. And thanks to that, he remained alive.",
+    "clue": "1.The man was inside a tunnel.\n2.Running towards the train was the only way to reach the tunnel exit.\n3.He was able to jump off the rails at the end of the tunnel.\n4.This action saved his life."
+  },
+  {
+    "id": 103,
+    "question": "A man is running, a crowd is running after him. The man is screaming to the crowd:\"You will never see the gold!\" and he starts shooting. People who observe all that are exulting. Why?",
+    "answer": "It was the biathlon.",
+    "clue": "1.The event is a sport.\n2.The sport is biathlon.\n3.Shooting is part of the biathlon.\n4.People are cheering because they are spectators in the event."
+  },
+  {
+    "id": 104,
+    "question": "A man returns from a business trip, he rings a door, his wife opens it. He immediately accused her of betrayal. Why?",
+    "answer": "On the way back home, this man decided to visit his friend. And the door was opened by his own half-dressed wife.",
+    "clue": "1.The man visited a friend's house.\n2.His wife was at the friend's house unexpectedly.\n3.She was half-dressed, suggesting possible infidelity."
+  },
+  {
+    "id": 105,
+    "question": "The man received the parcel in which he found a dead mouse. He reported this to the police, and the sender of this parcel was found guilty of fraud. Why?",
+    "answer": "The sender was supposed to send the jewels to this man. He hoped that the mouse would gnaw a hole in the box and run away, and nobody could blame on him for the loss.",
+    "clue": "1.The parcel was supposed to contain jewels.\n2.The sender intended the mouse to escape and take the blame for the missing jewels.\n3.The man reported the incident, leading to the sender being caught."
+  },
+  {
+    "id": 106,
+    "question": "The Venezuelan police made a few attempts to arrest a well-known bandit. They knew where he lived. From time to time they got the arrest warrant and approached his house. When they entered the house, he locked in the bedroom. The police had nothing to do but to leave empty-handed. Why?",
+    "answer": "His house was on the border between Venezuela and Colombia. Although the front door and half of the house were on the territory of Venezuela, the bedroom was located on the territory of Colombia. The Venezuelan police had no jurisdiction in Colombia, so the police couldn't arrest him while he was in the bedroom.",
+    "clue": "1.The house is located on the border between Venezuela and Colombia.\n2.The bedroom is in the Colombian territory.\n3.Venezuelan police have no jurisdiction in Colombia."
+  },
+  {
+    "id": 107,
+    "question": "A man walks through the desert, suddenly he sees a cactus and notices an empty sheet of paper on it. He lies down and dies. Why?",
+    "answer": "It was his own sheet of paper, which he left when he wandered through the desert. When he saw it, he realized that he've got lost forever.",
+    "clue": "1.The man is lost in the desert.\n2.The sheet of paper belongs to him.\n3.He recognizes the paper, realizing he's been walking in circles.\n4.He loses hope and succumbs to the situation."
+  },
+  {
+    "id": 108,
+    "question": "Before going to bed, the woman hides her shoe in the safe. What for?",
+    "answer": "This woman works as a stewardess on an airplane. In the hotel before going to bed she puts her documents in the safe, and to not forget them in the morning, she puts one of her shoes along with the documents.",
+    "clue": "1.The woman is a stewardess.\n2.She puts important documents in the safe.\n3.She hides her shoe to remember the documents.\n4.She is staying at a hotel."
+  },
+  {
+    "id": 109,
+    "question": "Why did a healthy young girl put a gypsum on her arm, which was not damaged?",
+    "answer": "A young girl put a gypsum on the healthy arm before an oral french exam. She thought that the examiner would ask about her arm. And she came to the exam, having prepared for this particular question.",
+    "clue": "1.The girl has an oral French exam.\n2.She puts gypsum on her healthy arm as a strategy.\n3.She prepared specifically for a question about her arm."
+  },
+  {
+    "id": 110,
+    "question": "The woman is speaking something and she is upset. Nobody can understand her but a man is filming her on camera. Why? And what is happening?",
+    "answer": "An English linguist filmed an old African woman who spoke Bikya as her native tongue.",
+    "clue": "1.The woman is speaking Bikya, a rare language.\n2.The man is an English linguist who is filming her on camera.\n3.She is upset because she believes others do not understand her."
+  },
+  {
+    "id": 111,
+    "question": "A man is found dead in a telephone booth. His arms are bloody, and the windows on either side are smashed out. The phone is hanging. Outside of the box is a long stick and a bucket with two things in it. Using this information, how did he die?",
+    "answer": "The man was talking on the phone after being on a fishing trip. He was describing the size of the fish he caught (the stick was a fishing rod and the items were water and a fish), but forgot that the booth was too small to do so as he put out his arms to gesture how big it was. He bled to death from the cuts.",
+    "clue": "1.He was describing the size of a fish he caught while talking on the phone.\n2.The windows on either side of the telephone booth are smashed out.\n3.His arms are bloody.\n4. Outside of the box is a long stick and a bucket with two things in it (water and a fish)."
+  },
+  {
+    "id": 112,
+    "question": "When kids were watching TV, they were not frigthened so much. But when they saw others suffering, they realized that something was not right. Why?",
+    "answer": "It was an experiment when kids were giving blood. It showed that the kids were feeling better during this process if they were watching TV rather than if they were supported by their parents.",
+    "clue": "1.The kids were participating in an experiment.\n2.They were giving blood during the experiment.\n3.Watching TV was part of the experiment to distract them.\n4.Parental support was an alternative distraction method in the experiment."
+  },
+  {
+    "id": 113,
+    "question": "He died because he mixed up the colors. Why?",
+    "answer": "In Thailand if some snake bites you, doctor has to identify the snake's species in order to choose the right antidote. The tourist usually can not identify it, so doctor asks him/her what color the snake was, and using this information specialist defines snake's species. The man was colorblind, therefore he received a wrong antidote.",
+    "clue": "1.Man was bitten by a snake in Thailand.\n2.Identifying snake species is crucial for the right antidote.\n3.Man was colorblind.\n4.Colorblindness led to wrong antidote."
+  },
+  {
+    "id": 114,
+    "question": "Michael applaused, and everyone in the room (except him) died. What happened?",
+    "answer": "Michael was killing mosquitoes.",
+    "clue": "1.Michael was not applauding people but trying to kill something.\n2.The \"everyone\" in the room refers to mosquitoes, not people.\n3.The action of \"applause\" was actually him clapping his hands together to kill the mosquitoes."
+  },
+  {
+    "id": 115,
+    "question": "Two devices are commonly used by people. They are created for the same purpose. But one of them has lots of details and another does not has any. What are these things?",
+    "answer": "One of these devices is hourglass. Another one is sundial.  Little hint for players: both devices are invented long time ago.",
+    "clue": "1.Both devices are for telling time.\n2.Both were invented long ago.\n3.Hourglass has lots of details (sand, glass, shape).\n4.Sundial has fewer details (a flat surface and a shadow-casting object)."
+  },
+  {
+    "id": 116,
+    "question": "A man, who was examining some school, noticed that any time a teacher was asking a question, lots of pupils were ready to answer. Moreover, every time the teacher was choosing another person and the answer was always right. Why?",
+    "answer": "The teacher told pupils to raise up their hands no matter what question would be asked. But if they khew the answer, they should raise the right hand, otherwise - the left one. Therefore the teacher could choose among the pupils who knew the answer.",
+    "clue": "1.Teacher asks pupils to raise hands for every question.\n2.Right hand signals correct answer knowledge.\n3.Left hand signals uncertainty.\n4.Teacher only picks students with right hand raised."
+  },
+  {
+    "id": 117,
+    "question": "One person decided to play golf with Nick Faldo, imposing one condition - he will choose the time and the place for a match. Nick agreed. As a result this person beat the champion. Why?",
+    "answer": "This person was blind and he chose to play this match at moonless night. He could play golf perfectly well in dark. Blind people can play golf with the help of not blind people. Such conditions were unusual for Nick so he lost.",
+    "clue": "1.The person is blind.\n2.The match was played at moonless night.\n3.Blind people can play golf with assistance.\n4.Unusual conditions for Nick led to his loss."
+  },
+  {
+    "id": 118,
+    "question": "In some city an amount of people injured in car accidents was very high. Then it was decided by administration to make the using of seat belts oblidatory. People started to obey this rule. But the amount of crash accidents remained the same. Moreover, the number of injured people who addressed to the hospital even increased. Why?",
+    "answer": "The adopted law decreased the number of accidents. A lot of people who would die without seat belt stayed alive but got injured and therefore they went to the hospital. So the number of patients increased.",
+    "clue": "1.Seat belts were made mandatory.\n2.The number of fatal accidents decreased.\n3.More people survived but were injured.\n4.The increased number of injured people visited the hospital."
+  },
+  {
+    "id": 119,
+    "question": "A hospital director recently confirmed that many that many of people admitted to his hospital were not ill at all. They were perfectly healthy, yet were given hospital care and treatment. Why?",
+    "answer": "The hospital was a maternity hospital and all those admitted were pregnant women.",
+    "clue": "1.The hospital is a maternity hospital.\n2.The patients admitted were pregnant women.\n3.Pregnancy is not an illness but requires medical care."
+  },
+  {
+    "id": 120,
+    "question": "A little girl was warned by her parents never to open the cellar door. If she did, she would see things that they did not want her to see. One day, while her parents were out, they accidentally left the cellar door unlocked. The girl opened the cellar door. What did she see?",
+    "answer": "When the girl opened the cellar door she saw the living room and a beautiful garden through its windows. She had never seen these before because her parents had kept her in the cellar all her life.",
+    "clue": "1.The girl was kept in the cellar by her parents.\n2.Parents accidentally left the cellar door unlocked.\n3.She had never seen the living room or garden before."
+  },
+  {
+    "id": 121,
+    "question": "Mrs. Jones wanted a new house. She very mush liked to see the sun shining into a room, so she instructed the builders to construct a house of which all four walls face south. After much thought, the builder managed to erect just such a house. How did he do it?",
+    "answer": "The builder built the house at the North Pole.",
+    "clue": "1.The house was built at the North Pole."
+  },
+  {
+    "id": 122,
+    "question": "A woman jumps from a windowshell, on a 6th floor. However, she is not injured in any way. Why?",
+    "answer": "The woman was about to commit suicide but she changed her mind in the last minute and decided to jump back into her apartment.",
+    "clue": "1.The woman initially planned to commit suicide.\n2.She changed her mind at the last moment.\n3.She jumped back into her apartment instead of out the window."
+  },
+  {
+    "id": 123,
+    "question": "A man who was expecting to die in a few days dies sooner than he thought. Why?",
+    "answer": "The man was really sick and he decided to donate his organs to a rich man. Since this rich man's son wanted to inherit his farther's fortune he poisoned the donor so that his organs became unable to work again in his father's body.",
+    "clue": "1.The man was terminally ill.\n2.He decided to donate his organs to a rich man.\n3.The rich man's son wanted to inherit his father's fortune.\n4.The son poisoned the donor to make the organs non-functional."
+  },
+  {
+    "id": 124,
+    "question": "Roger sees the light and he becomes paralyzed. Soon after that he dies. Why?",
+    "answer": "Roger was a rabbit that escaped from the house where he lived. He was crossing the road at night when the lights of a car blinded him. The driver did not see him and ran him over.",
+    "clue": "1.Roger is a rabbit.\n2.He escaped from his house.\n3.He was crossing the road at night.\n4.Car lights blinded him.\n5.The driver didn't see him, resulting in an accident."
+  },
+  {
+    "id": 125,
+    "question": "A woman is planning to kill her husband during dinner. However, she commits suicide while preparing it. Why?",
+    "answer": "She was planning to kill him by poisoning the food with some pills that she had in her bag. When she went to grab them, she noticed that they were not there, and that her son had swallowed them, thinking they were sweets. She couldn't bear it and took her own life.",
+    "clue": "1.She intended to use pills to poison her husband.\n2.Her son accidentally consumed the pills.\n3.She felt guilty and devastated about her son's death."
+  },
+  {
+    "id": 126,
+    "question": "A woman is looking through the window and sees a man with a knife. However, she does not have enough time to call the police before being murdered. Why?",
+    "answer": "What the woman really saw was the reflection of the murderer, who was already inside her house, behind her.",
+    "clue": "1.The window is reflective.\n2.The man with the knife is already inside her house.\n3.She sees the murderer's reflection, not the actual person outside."
+  },
+  {
+    "id": 127,
+    "question": "Cindy is amongst a crowd of people when she is murdered. However, nobody notices her cries. Why?",
+    "answer": "Cindy was in a movie theater, watching a horror movie. A very scary scene started. While everybody was screaming the murderer - who was behind her - was killing her.",
+    "clue": "1.Cindy was in a movie theater.\n2.She was watching a horror movie.\n3.The audience was screaming during a scary scene.\n4.The murderer was behind her in the theater."
+  },
+  {
+    "id": 128,
+    "question": "Matthew keeps reading a bedtime story to his son despite the blackout. Why?",
+    "answer": "Matthew was blind and he usually read bedtime stories to his son from a braille book. That night there was a blackout, but this did not stop him from finishing the story.",
+    "clue": "1.Matthew is blind.\n2.He reads braille books.\n3.The blackout doesn't affect his ability to read the story."
+  },
+  {
+    "id": 129,
+    "question": "If the wind hadn't blown so strongly that night, Angela would still be alive. Why?",
+    "answer": "As it was windy, Angela decided to go to a field to fly her kite. At twilight, she could not see the nearby transmission tower. When her kite got tangled in the cables and she tried to untangle them, she was electrocuted.",
+    "clue": "1.Angela went to fly a kite.\n2.She went to a field during twilight.\n3.She didn't see the transmission tower.\n4.Her kite got tangled in the cables.\n5.She attempted to untangle the kite and got electrocuted."
+  },
+  {
+    "id": 130,
+    "question": "The cadets became the cause of a mass buying up of salt in the whole city. Why?",
+    "answer": "Cadets were supposed to shovel the snow. But they were lazy so they strew the ground with salt. They bought lots of salt to perfrom it. When old people saw military men buying lots of salt, they thought there'll be a war soon and began to wreak havoc and buy up salt.",
+    "clue": "1.Cadets were responsible for shoveling snow.\n2.Cadets used salt as a lazy solution to snow removal.\n3.Old people misunderstood the cadets' actions as a sign of impending war.\n4.The misunderstanding led to panic buying of salt in the city."
+  },
+  {
+    "id": 131,
+    "question": "A man jumped out of plane. And he survived. Why?",
+    "answer": "The plane wasn't flying.",
+    "clue": "1.The plane was on the ground.\n2.No details were provided about the plane's altitude or movement."
+  },
+  {
+    "id": 132,
+    "question": "A woman asks a driver to take her home. The whole way she talks, too much. The taxist tells her: \"I'm sorry but I am deaf.\" The woman falls silent. But when she goes out of the taxi, she understands that the driver isn't deaf. Why?",
+    "answer": "The taxist have heard and understood where her house was.",
+    "clue": "1.The driver understood the woman's initial request for a destination.\n2.The taxi driver responded to the woman while driving."
+  },
+  {
+    "id": 133,
+    "question": "A man was furious, when he realized that he can hear better without hearing aid that he was using the last 20 years. He went to his doctor to complain but the specialist became even more furious than him. Why?",
+    "answer": "The man was wearing the hearing aid on his healthy ear.",
+    "clue": "1.The man wore the hearing aid on the wrong ear.\n2.The doctor was angry because the patient made a mistake for 20 years."
+  },
+  {
+    "id": 134,
+    "question": "A man was walking down the street when he suddenly started to choke the woman walking by him. He was taken to the police station but soon after was released. Why?",
+    "answer": "This woman was his wife. Some years ago she staged her death and her husband was found guilty. He already got out of jail and now can not be convicted for the same crime one more time.",
+    "clue": "1.The woman is his wife.\n2.She had staged her own death in the past.\n3.The man had been convicted for her \"murder\" and already served time.\n4.He cannot be convicted of the same crime twice (double jeopardy)."
+  },
+  {
+    "id": 135,
+    "question": "Students are taking an exam at military academy. One of them chooses a ticket and goes to his seat to get prepared. After some minutes he goes to the professor, silently gives him the student's record-book and leaves the classroom. The student got the excellent. Why?",
+    "answer": "It was a morse code exam. During exam, the professor was tapping the message saying that any student may come up to him and get the excelllent.",
+    "clue": "1.The exam was on Morse code.\n2.The professor was tapping a message during the exam.\n3.The message allowed students to get an excellent grade if they approached the professor."
+  },
+  {
+    "id": 136,
+    "question": "A man wearing a balaclava runs out of a museum carrying a painting under his arm. A police officer sees him, shoots him dead and commits suicide soon after. A couple of days later, the man with the painting is buried and named favorite son of the city. Why?",
+    "answer": "During a cold spell, there is fire in a museum and its director tried to save the most valuable painting from the museum's collection. The police officer had not noticed the fire and thought the man with the painting was a thief. He told him to freeze but since the director was deaf he did not hear the police officer. When the police officer realized what he had done, he committed suicide.",
+    "clue": "1.The man in the balaclava is the museum director.\n2.There was a fire in the museum.\n3.The museum director was trying to save the painting.\n4.The police officer mistook the director for a thief.\n5.The museum director was deaf.\n6.The police officer realized his mistake and felt guilty."
+  },
+  {
+    "id": 137,
+    "question": "Jack goes on a trip with his compass. After a long walk, he stops to eat a sandwich. He is not able to find his way back afterwards. Why?",
+    "answer": "Jack was a scientist who worked near the North Pole. When he went walking, he walked towards the north and he stopped to eat his sandwich exactly at the North Pole. When he tried to return home, his compass was useless, since every direction pointed South.",
+    "clue": "1.Jack is a scientist working near the North Pole.\n2.He walked towards the North.\n3.He stopped to eat at the exact location of the North Pole.\n4.Compasses become useless at the North Pole, as every direction points South."
+  },
+  {
+    "id": 138,
+    "question": "Michael manages to get shot; in doing so he saves his own life. Why?",
+    "answer": "Michael was a soldier on the battlefront. The day of a big attack was approaching. When none of the other soldiers were looking, he put out an arm, so that the enemy would shoot at it. He was then taken to the hospital, and his life was no longer in danger.",
+    "clue": "1.Michael is a soldier.\n2.He was on the battlefront during a war.\n3.He intentionally got shot to avoid the upcoming big attack.\n4.He was taken to the hospital, so he was no longer in immediate danger."
+  },
+  {
+    "id": 139,
+    "question": "Anthony couldn't have imagine his cold would be the cause of his death. Why?",
+    "answer": "There was a gas leak at Anthony's house but since he had a cold, he could not smell it. He died when he started a fire, as he was cooking his dinner.",
+    "clue": "1.Anthony has a cold, affecting his sense of smell.\n2.There was a gas leak in his house.\n3.He started a fire while cooking, which ignited the gas."
+  },
+  {
+    "id": 140,
+    "question": "A salesman tries too hard to get a sale and as a result ends up dying. Why?",
+    "answer": "The salesman sold bulletproof vests. One day, to prove the quality of his product to a customer, he put one of them on and insisted the client to shoot him. The client accepted but unfortunately he missed the shot and shot the salesman in the head.",
+    "clue": "1.The salesman sold bulletproof vests\n2.He wore a vest to prove its effectiveness\n3.The client was asked to shoot at him\n4.The client's shot missed the vest and hit the salesman's head"
+  },
+  {
+    "id": 141,
+    "question": "Francis dies of a heart attack at work. His colleagues are there when it happens. However, they do not call for help until Francis dies. Why?",
+    "answer": "Francis was a theather actor and suffered a heart attack in the middle of a performance. However, he was playing someone who was having a heart attack. Therefore, both his colleagues and the audience simply thought that he was giving a really impressive performance.",
+    "clue": "1.Francis is a theater actor.\n2.He was playing a character having a heart attack.\n3.The colleagues and audience thought he was acting."
+  },
+  {
+    "id": 142,
+    "question": "A woman finishes getting dressed and dies. Why?",
+    "answer": "There was a very venomous spider in one of her shoes. When the woman put on her shoes, the spider bit her.",
+    "clue": "1.There was a venomous spider in her shoe.\n2.She was bitten by the spider when she put on her shoes.\n3.The spider's venom is lethal."
+  },
+  {
+    "id": 143,
+    "question": "A couple of dancers die around a dance competition. Why?",
+    "answer": "During a tango competition, another - very competitive - couple poisoned the rose that another couple passed each other during their routine, so that the couple would die. The poisoned rose killed this couple and the others won the contest.",
+    "clue": "1.The other couple is very competitive.\n2.The rose used in the dance routine was poisoned.\n3.The poison caused the couple's death.\n4.The competitive couple intended to eliminate the other couple to win the contest."
+  },
+  {
+    "id": 144,
+    "question": "A woman walks into a pet store to buy a parrot. The seller offers her one, telling her that it can repeat everything it hears. Some days later the woman - feeling cheated - goes back into the store to get her money back. However, she comes back home with the parrot and not her money. Why?",
+    "answer": "The parrot was deaf. It could not repeat anything, since it could not hear anything. However, the seller did not return the money to the woman because he never lied to her.",
+    "clue": "1.The parrot is deaf\n2.The seller never lied about the parrot's abilities\n3.The woman had no valid reason to get her money back"
+  },
+  {
+    "id": 145,
+    "question": "Paul goes diving. How could he know he would be burnt to a crisp?",
+    "answer": "He was scuba diving when a firefighting plane landed nearby and filled its tanks with water, sucking him in. He ran out of air while the plane was in flight; then the water, with him in it, was dumped onto a burning forest.",
+    "clue": "1.Paul was scuba diving near the location of a forest fire.\n2.A firefighting plane scooped water from the same area.\n3.He got sucked into the plane's water tank.\n4.He ran out of air while inside the tank.\n5.The water was dumped onto the fire with Paul in it."
+  },
+  {
+    "id": 146,
+    "question": "Helen never thought that her decision to travel by plane would save her life. Why?",
+    "answer": "A few days earlier Helen had been operated on. Before boarding the plane, she had to go through the metal detector, which kept going off, despite the fact that she had removed everything metal she had on. After an X-ray examination, it was discovered that the doctors had left a scalpel inside her body. If Helen had not discovered it in time, she would died for sure.",
+    "clue": "1.Helen had a surgery prior to the flight.\n2.Metal detector went off at the airport due to a foreign object.\n3.X-ray revealed a scalpel left inside her body.\n4.The incident led to the discovery of the potentially fatal medical error."
+  },
+  {
+    "id": 147,
+    "question": "She thought that it was the best day of her life moments before she died. Why?",
+    "answer": "At the end of a theather play, the lead actress appeared and the audience began to applaud. At that time there was a failure with the scenery and it started to collapse on stage. The oublic rose from their seats screaming, trying to warn the actress but she thought it was a standing ovation and she was crushed.",
+    "clue": "1.She is a lead actress in a theater play.\n2.The scenery on stage collapsed.\n3.The audience tried to warn her, but she misunderstood.\n4.She thought the screams and standing ovation were for her performance."
+  },
+  {
+    "id": 148,
+    "question": "Jimmy hid a treasure but when he wanted to recover it, he was not able to. Why?",
+    "answer": "Jimmy buried a treasure when he was 8 years old. He had written a note when he was younger with how many steps he would take to find his treasure. But now that he was grown up, his stride was much longer and he could never find his treasure.",
+    "clue": "1.Jimmy hid the treasure when he was 8 years old.\n2.He relied on a note with step count to find the treasure.\n3.His stride has changed as he grew up.\n4.The change in stride made it difficult to locate the treasure."
+  },
+  {
+    "id": 149,
+    "question": "A woman starves to death despite being surrounded by food. Why?",
+    "answer": "The woman worked in the stores of a large food company. During the holiday period, she was alone and locked herself in by accident. As all the food was canned and she had nothing to open the cans with, she starved to death.",
+    "clue": "1.The woman worked in a food company's store.\n2.She got accidentally locked in during holidays.\n3.All the food around her was canned.\n4.She had no means to open the cans."
+  },
+  {
+    "id": 150,
+    "question": "After careful planning, five men break into a house and take thousands of dollars in cash from it. The owner of the house is the only person arrested. Why?",
+    "answer": "The five men were policemen and they had an arrest warrant to enter a mobster's house and take all his money. After planning the assault, they arrested the house's owner.",
+    "clue": "1.The five men are policemen.\n2.They had a legal arrest warrant.\n3.The owner of the house is a mobster.\n4.The cash confiscation was part of the arrest."
+  },
+  {
+    "id": 151,
+    "question": "An exotic dancer goes on a date for a private session with a man. In the room where they are, she takes her shirt and bra off. The man approaches, watches her breasts and smiles. Soon after, she dresses herself up, pays the man and leaves. Why?",
+    "answer": "The woman had undergone a breast augmentation surgery a few days earlier and she had arranged an appointment with her private doctor to review the result of the operation. The man saw that everything was perfect and that he had done a great job. Finally the woman paid the bill and left the clinic.",
+    "clue": "1.The man is a doctor.\n2.The woman had a breast augmentation surgery.\n3.They are in a clinic for a post-surgery checkup.\n4.The woman pays the man for the medical services."
+  },
+  {
+    "id": 152,
+    "question": "After George tries to hug a person, he dies by drowning. Why?",
+    "answer": "George was under the influence of alcohol and saw his reflection on a river. As he was intoxicated, he thought that it would be a good idea to give a hug to the \"stranger\". However this caused him to fall into the river and drown.",
+    "clue": "1.George was intoxicated.\n2.He mistook his reflection for a person.\n3.He tried to hug the \"stranger\" and fell into the river.\n4.George couldn't swim or save himself due to his drunken state."
+  },
+  {
+    "id": 153,
+    "question": "When Liz was about to find out who killed Mario, she fell asleep. When she woke up she realized that she could no longer find it out. Why?",
+    "answer": "Liz was reading a novel on the beach. The main character, Mario, had been killed and she was about to find out who had committed the crime. Before she found it out, she fell asleep with the book lying in the sand. When she woke up she saw that the tide had risen and the book had been washed away.",
+    "clue": "1.Liz was reading a novel.\n2.Mario is a character in the novel.\n3.She was at the beach.\n4.The tide washed the book away while she slept."
+  },
+  {
+    "id": 154,
+    "question": "A woman is found dead in a hospital. The murder weapon is a pair of scissors. However, the body has no cuts ot wounds of any kind. Why?",
+    "answer": "The woman's condition was critical, and the doctors had connected her to a device that kept her alive. The murderer simply cut the wires off that device with scissors to end her life.",
+    "clue": "1.The woman was in critical condition.\n2.She was connected to a life-supporting device.\n3.The scissors were used to cut the wires, not to inflict wounds."
+  },
+  {
+    "id": 155,
+    "question": "A woman goes to the library, takes a book and cries out. Why?",
+    "answer": "The woman was a writer and she had donated one of her books to the library. She had included a 50$ bill among the pages as a gift for the first person borrowing the book. After a year, she came back to the library, took the book and saw that the bill was still there. Realizing that no one had read her book she burst into tears.",
+    "clue": "1.The woman is a writer.\n2.She donated her book to the library.\n3.She hid a 50$ bill inside the book.\n4.The book was not borrowed for a year.\n5.The woman discovers the bill is still there."
+  },
+  {
+    "id": 156,
+    "question": "A woman asks questions to her friend - a policeman - about a strange death. After 5 minutes the policeman is surprised to see that the woman finds out the cause of the death. Why?",
+    "answer": "The woman and the policeman were friends and they were playing \"situation puzzle\". The policeman told a story and thought that his friend could not solve it. He was very surprised when the woman, after a few questions, found out the solution.",
+    "clue": "1.They are friends\n2.They are playing a situation puzzle game\n3.The policeman underestimated the woman's ability to solve the puzzle"
+  },
+  {
+    "id": 157,
+    "question": "A man smashes Jimmy's luxury car. Althought Jimmy saw his car get smashed he made no attempt to stop the man. Why?",
+    "answer": "Jimmy and the other man had a bet. It was agreed that the winner of the bet would smash the loser's car. Jimmy lost the bet.",
+    "clue": "1.Jimmy and the man had a bet.\n2.The bet involved smashing the loser's car.\n3.Jimmy lost the bet."
+  },
+  {
+    "id": 158,
+    "question": "Today, I was on the train again when a woman appeared before me. I didn\u2019t even remember her face. It\u2019s so sad.   Explain why the narrator feels sad. Why?",
+    "answer": "This story was told by a train operator that hit a woman who suddenly jumped out onto the railway.",
+    "clue": "1.The narrator is a train operator.\n2.The woman jumped onto the railway.\n3.The train hit the woman, causing her death.\n4.The narrator feels guilty and sad about the incident."
+  },
+  {
+    "id": 159,
+    "question": "Every day he puts on green lipstick. But almost no one notices it. Why?",
+    "answer": "In the 20th century the television was still black and white, and cameras had red filters, which absorbed red color of the image, i.e., red lipstick couldn\u2019t be seen on the lips. Therefore, TV broadcasters had to make up their lips with green lipstick to make them look more expressive.",
+    "clue": "1.He works in television broadcasting.\n2.Television was black and white in the 20th century.\n3.Red filters on cameras absorbed red color.\n4.Green lipstick made lips look more expressive on black and white TV."
+  },
+  {
+    "id": 160,
+    "question": "On first day, nothing in Mary\u2019s behavior surprised John. On the second day, John was extremely surprised. On the third day, John got it and switched his opinion about women for the better. Why?",
+    "answer": "Mary was a woman with a rich husband and a rich lover. Both enjoyed giving her expensive gifts but gave her very little pocket money.    - On the first day, Mary and her husband came to the store and chose a dress that cost $2,000. The husband paid at once, and the store assistant (John) wasn\u2019t naturally surprised.   - On the second day, Mary came to the same store with her lover and chose just the same dress as yesterday. The lover paid at once, and John the seller was very surprised.   - On the third day, Mary came to the store alone and returned one of the dresses, receiving $2,000 in cash. Indeed, John was lost in admiration.",
+    "clue": "1.Mary has a rich husband and a rich lover.\n2.Both men enjoy giving her expensive gifts but limited pocket money.\n3.Mary bought the same dress on two consecutive days with each man.\n4.On the third day, Mary returned one of the dresses and got cash in return."
+  },
+  {
+    "id": 161,
+    "question": "After the barrister\u2019s speech, Bill\u2019s punishment was upgraded. Why?",
+    "answer": "In autumn, a district court was hearing a case of a homeless man who had broken a shop window. Because of the barrister\u2019s speech, the court, although drifting toward a conditional sentence, convicted the criminal.    The barrister said: \u201cWinter is coming! A homeless man can die. Don\u2019t you understand that only in prison the defendant will have shoes, clothes, and food\u2026\u201d.",
+    "clue": "1.Bill is a homeless man.\n2.The crime involved breaking a shop window.\n3.The barrister's intention was to emphasize Bill's desperate situation.\n4.The speech led the court to believe that prison was a better option for Bill's wellbeing."
+  },
+  {
+    "id": 162,
+    "question": "A man was walking with a gold ring on his finger. Suddenly robbers attacked him. They wanted to take the ring but couldn\u2019t take it off. So, they cut off the finger and ran away. However, the man didn\u2019t even scream. Why?",
+    "answer": "He had gold teeth, and he didn\u2019t want to show them, so that the robbers wouldn\u2019t take them too.",
+    "clue": "1.The man has gold teeth.\n2.He didn't want to draw attention to his gold teeth.\n3.He kept quiet to protect his gold teeth from being stolen."
+  },
+  {
+    "id": 163,
+    "question": "When on a bus, Kate wanted to offer her seat to a woman who's just goton. But she was very embarrassed and refused. Why?",
+    "answer": "Little Kate was sitting in her dad's lap.",
+    "clue": "1.Kate is a young child.\n2.She is sitting on her dad's lap.\n3.The seat is not empty due to her sitting on her dad's lap."
+  },
+  {
+    "id": 164,
+    "question": "Peter wins the raffle and commits suicide. Why?",
+    "answer": "A group of people were snowed in. They decided to do a raffle to decide who should die so the others could eat his/her corpse to stay alive. Peter's name was selected so he had to take his own life.",
+    "clue": "1.Group of people are snowed in\n2.They are running out of food\n3.Raffle to decide who will die for the group's survival\n4.Peter's name was selected in the raffle"
+  },
+  {
+    "id": 165,
+    "question": "The doorbell rings. Bill opens the door. On the threshold, he sees a local vagrant.    - Hello, - says the vagrant, - as usual, I was going around the garbage pits and in one of them found a wallet with $1,000 and your ID. You must have thrown it away by mistake.   - Right! \u2013 says Bill joyfully. - My wallet! Thank you so much!   - Please check the contents - the vagrant asks.   - One thousand even! \u2013 confirms Bill, counting the bills hastily. Then he takes a $20 bill out of the pack and gives it to the vagrant. - This is from me with thanks!    They part, being quite content with each other.    - Who was it? \u2013 Bill\u2019s wife asks.    Bill laughs and tells his wife what happened.  Why\u2019s it funny?",
+    "answer": "When returning the wallet, the vagrant had high hopes for gratitude.  But there was a chance that Bill wouldn\u2019t have any broken money at hand.  In the wallet, there were only $100 bills.  Would Bill agree to pay such a large amount?  And the vagrant made a wise decision. Before returning the wallet, he had exchanged one hundred for smaller bills \u2013 5, 10, 20, 50, deciding that thus Bill would be able to choose the amount to thank him with.    It was the vagrant\u2019s forethought that made Bill laugh.",
+    "clue": "1.The vagrant found Bill's wallet with only $100 bills.\n2.The vagrant exchanged one $100 bill for smaller bills before returning the wallet.\n3.Bill laughed because of the vagrant's thoughtful action to provide change for a smaller reward."
+  },
+  {
+    "id": 166,
+    "question": "After a professor died, his will was followed carefully, but later it turned out that he wanted something completely different. Why?",
+    "answer": "The professor signed his skeleton away to the medical university. After his death, his skeleton was turned into a teaching aid. But later a skeleton on a stand was found in the professor\u2019s office \u2013 this very skeleton the professor had in mind.",
+    "clue": "1.The professor had a skeleton in his office.\n2.He intended to donate the office skeleton, not his own.\n3.The will was misinterpreted, resulting in his actual skeleton being used."
+  },
+  {
+    "id": 167,
+    "question": "Aborigines lived on an island in the middle of the ocean. However, they found a way to get rich. How did they do it?",
+    "answer": "There were porcelain vases left at the ocean bottom after a shipwreck. For 100 years, the most experienced divers couldn\u2019t get them.   The aborigines invented a clever method. They caught octopuses, tied them down, and plunged into the water.   Then they waited until the animals find places to hide inside porcelain bowls and vessels among the pile of ship wreckage. Octopuses turned out to be stubborn \u2013 they didn\u2019t want to part with their favorite dwelling, even when being pulled by the rope.   Sometimes, the octopus pulled a stone instead of the porcelain, but it worked out all right.",
+    "clue": "1.Shipwreck left porcelain vases on the ocean floor\n2.Experienced divers couldn't retrieve the vases\n3.Aborigines used octopuses to retrieve the porcelain\n4.Octopuses would stubbornly hold onto the porcelain while being pulled up\n5.Sometimes, the octopuses would bring stones instead"
+  },
+  {
+    "id": 168,
+    "question": "While he was in the forest, a wild beast bit off his nose. But he died only 3 months later. Why?",
+    "answer": "It was a snowman. A hare bit off its carrot nose, but it melted only in April.",
+    "clue": "1.The protagonist is a snowman.\n2.The nose is made of a carrot.\n3.The hare bit off the carrot nose.\n4.The snowman melted in April."
+  },
+  {
+    "id": 169,
+    "question": "Every night before going to sleep, Lisa locks the door of her house and attaches the key to a string. Why?",
+    "answer": "Lisa was a sleepwalker. Some days before, she had left her house in the middle of the night without realizing. To prevent this happening again, she began tying the key with a piece of string to a bell each night. That way, if Lisa tried to leave the house, her husband would wake up and take her back to bed.",
+    "clue": "1.Lisa is a sleepwalker\n2.She has left the house unknowingly during the night before\n3.The string is attached to a bell\n4.Her husband wakes up to the bell sound and ensures her safety"
+  },
+  {
+    "id": 170,
+    "question": "I was having dinner with my friend and he said to find a hidden place so that he would not be seen. After a while, my friend exploded. Why?",
+    "answer": "My friend and I are mosquitoes, and in the middle of sucking blood, my friend was slapped to death by a human, so he exploded.",
+    "clue": "1.My friend and I are mosquitoes.\n2.We were sucking blood from a human.\n3.My friend was slapped to death and \"exploded\" due to the impact."
+  },
+  {
+    "id": 171,
+    "question": "A woman misread something and never saw another person again. Why?",
+    "answer": "The woman was a scientist working in a laboratory. She accidentally misread a bottle label before adding the chemical to another. The mixture exploded, blinding her permanently. She could never see another person, or anything at all ever again.",
+    "clue": "1.The woman is a scientist.\n2.She misread a chemical label.\n3.The chemicals reacted and caused an explosion.\n4.She became permanently blind."
+  },
+  {
+    "id": 172,
+    "question": "A woman entered a building accompanied by a man whom she loves very much. But she left the building with another man, whom she loves very much. What happened?",
+    "answer": "A woman is getting married. Her father brought her to church, and she leaves the church with her husband.",
+    "clue": "1.The woman is getting married.\n2.The first man is her father.\n3.The second man is her husband.\n4.The building is a church."
+  },
+  {
+    "id": 173,
+    "question": "Kirill is jailed for a murder he hasn\u2019t committed. Bill can prove that it wasn\u2019t Kirill. But he deliberately hides the evidence. Why?",
+    "answer": "Bill is a detective. A couple of years ago, he investigated a murder, and he believes that Kirill committed it. But the court decided otherwise, and Kirill walked free.   Bill decided to hide all the evidence of the new crime so that Kirill could be punished for the murder.",
+    "clue": "1.Bill is a detective.\n2.Bill believes Kirill committed a previous murder.\n3.Kirill was found not guilty in the previous case.\n4.Bill wants Kirill to be punished for the previous crime.\n5.Bill deliberately hides evidence in the current case."
+  },
+  {
+    "id": 174,
+    "question": "A man stole a wallet. This caused his death. What happened?",
+    "answer": "Inside the wallet, there was a statement that this wallet\u2019s owner opposes blood transfusion or organ transplantation for religious reasons. The thief got in an accident, and blood transfusion would have saved his life, but this wasn\u2019t done because of the statement in the wallet.",
+    "clue": "1.The thief got in an accident.\n2.The wallet contained a statement opposing blood transfusion and organ transplantation.\n3.The thief needed a blood transfusion to survive.\n4.His life wasn't saved due to the statement in the wallet."
+  },
+  {
+    "id": 175,
+    "question": "Silence fell, and after a few moments she died. Why?",
+    "answer": "A blind ropedancer shows high-altitude acrobatic stunts at high altitude. According to the script, she was to jump off the rope exactly at that moment when the musician stops playing.  On this day, the musician didn\u2019t feel well and suddenly lost consciousness. The music stopped, the ropedancer jumped too early and plunge to death.",
+    "clue": "1.She is a blind ropedancer.\n2.The musician was supposed to signal when to jump.\n3.The musician lost consciousness and stopped playing prematurely.\n4.She jumped too early due to the unexpected silence."
+  },
+  {
+    "id": 176,
+    "question": "He was very calm. However, they kept beating him until he screamed. After that, she was happy. Why?",
+    "answer": "The girl has just given birth to a son.",
+    "clue": "1.The \"he\" is a newborn baby.\n2.The \"they\" are medical staff attending the birth.\n3.The \"she\" is the mother of the baby.\n4.The beating and screaming are typical procedures to ensure the baby's lungs are functioning properly after birth."
+  },
+  {
+    "id": 177,
+    "question": "Taxi stops, the taxi driver opens the door and a dead men falls on the road. What had happened?",
+    "answer": "The previous passenger was a spider lover and he forgot a box with his spider there. This dead men panicked when he saw it and so he was bitten by apoisonous spider.",
+    "clue": "1.The previous passenger had a box with a poisonous spider.\n2.The box was left behind in the taxi.\n3.The dead passenger panicked after seeing the spider.\n4.He was bitten by the poisonous spider, causing his death."
+  },
+  {
+    "id": 178,
+    "question": "Gabriela's decision to stop moving saved her life. Why?",
+    "answer": "Gabriela was in a swamp and found herself stuck in quicksand. She moved slowly so that she could wait until somebody rescued her.",
+    "clue": "1.Gabriela was in a swamp.\n2.She got stuck in quicksand.\n3.Moving slowly prevented her from sinking further.\n4.She needed to wait for rescue."
+  },
+  {
+    "id": 179,
+    "question": "Everybody knew that if Julia took one step forward, she would die, but nobody told her. Why?",
+    "answer": "Julia was a rat on which scientists were conducting an experiment. She was trapped in a labyrinth full of traps and was standing right in front of one.",
+    "clue": "1.Julia is a rat.\n2.She is in a labyrinth with traps.\n3.Scientists are conducting an experiment on her."
+  },
+  {
+    "id": 180,
+    "question": "A man sitting on a park bench reads a newspaper article headlined \"Death at Sea\" and knows a murder has been committed. Why?",
+    "answer": "The man is a travel agent. He had sold someone two tickets for an ocean voyage, one round-trip and one one-way. The last name of the man who bought the tickets is the same as the last name of the woman who \"fell\" overboard and drowned on the same voyage, which is the subject of the article he's reading.",
+    "clue": "1.The man is a travel agent\n2.He sold two tickets for an ocean voyage to the same person with the same last name as the victim\n3.One ticket was round-trip, the other was one-way"
+  },
+  {
+    "id": 181,
+    "question": "A man lets go of a bowling ball. A short while later, he is rushed to the hospital. Why?",
+    "answer": "A physics professor is demonstrating conservation of energy by suspending a bowling ball from a piece of rope. He pulls the ball back until it's right in front of his nose, then lets go. It is supposed to swing away from him, then back at him, stopping just in front of his nose. Unfortunately, he gave the ball a slight push, resulting in the ball crashing into his nose upon its return.",
+    "clue": "1.The man is a physics professor.\n2.He is demonstrating conservation of energy.\n3.The bowling ball was suspended from a piece of rope.\n4.He accidentally pushed the ball while releasing it.\n5.The ball swung back and hit his nose, causing injury."
+  },
+  {
+    "id": 182,
+    "question": "Two women are talking. One goes into the bathroom, comes out five minutes later, and kills the other. Why?",
+    "answer": "Both women are white; the one whose house this takes place in is single. A black friend of the other woman, the one who goes into the bathroom, was recently killed, reportedly by the KKK (Ku Klux Klan). The woman who goes into the bathroom discovers a bloodstained KKK robe in the other's laundry hamper, picks up a nail file from the medicine cabinet, and goes out and kills the other.",
+    "clue": "1.Both women are white and one is single.\n2.One woman's black friend was killed by the KKK.\n3.The woman finds a bloodstained KKK robe in the other's laundry.\n4.She picks up a nail file as a weapon."
+  },
+  {
+    "id": 183,
+    "question": "An avid birdwatcher sees an unexpected bird. Soon hes dead. What happened?",
+    "answer": "The birdwatcher was flying in a plane. The bird got stuck in the planes engine and made the plane crash.",
+    "clue": "1.The birdwatcher was on a plane.\n2.The bird got stuck in the plane's engine.\n3.The engine failure caused the plane to crash."
+  },
+  {
+    "id": 184,
+    "question": "A man lies dead next to a cactus. Stuck to the cactus is a slip of paper. Why?",
+    "answer": "The man was lost in the desert for days.  He couldn't find any landmarks, so he started sticking slips of paper to cactuses he passed.  After another day of walking, with almost no water left, he came across this cactus, which had a slip of paper on it already; he knew that he was walking in circles, so rather than wait to die of thirst he shot himself.",
+    "clue": "1.The man was lost in the desert\n2.He used slips of paper to mark his path\n3.He ran out of water and got desperate\n4.He realized he was walking in circles\n5.He had a gun with him"
+  },
+  {
+    "id": 185,
+    "question": "There are a carrot, a pile of pebbles, and a pipe lying together in the middle of a field. Why?",
+    "answer": "They're the remains of a melted snowman.",
+    "clue": "1.The items are typical components of a snowman.\n2.The snow has recently melted."
+  },
+  {
+    "id": 186,
+    "question": "Two dead people sit in their cars on a street. Why?",
+    "answer": "Because there was a heavy fog, two people driving in opposite directions on the same road both stuck their heads out of their windows to see the center line better.  Their heads hit each other at high speed, killing them both.",
+    "clue": "1.Heavy fog limited visibility\n2.Both drivers had their heads out of the window\n3.They were driving on the same road in opposite directions\n4.Their heads collided at high speed"
+  },
+  {
+    "id": 187,
+    "question": "A man tries the new cologne his wife gave him for his birthday. He goes out to get some food and is killed. Why?",
+    "answer": "The man is a beekeeper, and the bees attack en masse because they don't recognize his fragrance.",
+    "clue": "1.The man is a beekeeper.\n2.Bees can become aggressive due to unfamiliar scents.\n3.The new cologne masked his familiar scent, causing the bees to attack."
+  },
+  {
+    "id": 188,
+    "question": "A car without a driver moves; a man dies. How come?",
+    "answer": "The murderer sets the car on a slope above the hot dog stand where the victim works. He then wedges an ice block in the car to keep the brake pedal down, and puts the car in neutral, after which he flies to another city to avoid suspicion. It's a warm day; when the ice melts, the car rolls down the hill and strikes the hot dog man at his roadside stand, killing him.",
+    "clue": "1.The car is set on a slope.\n2.Ice block is used to keep the brake pedal down.\n3.The murderer ensures an alibi by being in another city.\n4.The warm temperature causes the ice to melt.\n5.Car rolls down and kills the man at the hot dog stand."
+  },
+  {
+    "id": 189,
+    "question": "A man is running along a corridor with a piece of paper in his hand. The lights flicker, and the man drops to his knees and cries out, \"Oh no!\". Why?",
+    "answer": "The man is delivering a pardon, and the flicker of the lights indicates that the person to be pardoned has just been electrocuted.",
+    "clue": "1.The man is delivering a pardon.\n2.The flickering lights indicate an electrocution.\n3.The person to be pardoned has already been executed."
+  },
+  {
+    "id": 190,
+    "question": "Mr. Browning is glad the car ran out of gas. Why?",
+    "answer": "Mr. and Mrs. Browning had just gotten married.  Mrs. Browing was subject to fits of depression.  They had their first fight soon after they were married; Mr. Browning stormed out of the house, and Mrs. Browning went into the garage and started up the car, intending to kill herself by filling the garage with car exhaust.  But the car ran out of gas quickly, and Mr. Browning, returning home to apologize, found Mrs. Browning in time to summon help and restore her to health.",
+    "clue": "1.Mr. and Mrs. Browning are newlyweds\n2.Mrs. Browning suffers from depression\n3.They had their first fight, and Mr. Browning left the house\n4.Mrs. Browning attempted suicide in the garage by car exhaust\n5.The car running out of gas prevented her death\n6.Mr. Browning found her in time to get help"
+  },
+  {
+    "id": 191,
+    "question": "A dying man gives another man a gift, and then the dying man dies. Shortly after that the second man dies. How come?",
+    "answer": "The second man had shot the first man. Before he dies, the first man gives the second man a grenade pin, which he's of course just pulled from a grenade. The first man dies, then the grenade explodes and the second man dies.",
+    "clue": "1.The second man shot the first man.\n2.The dying man's gift was a grenade pin.\n3.A grenade explosion caused the second man's death."
+  },
+  {
+    "id": 192,
+    "question": "Three men die.  On the pavement are pieces of ice and broken glass. Why?",
+    "answer": "A large man takes the elevator from the ground floor to the third floor penthouse apartment he shares with his wife.  After greeting her, he sees a man's watch on the table and assumes she's been having an affair. Thinking her boyfriend has escaped down the stairs, he rushes to the French windows and sees a good-looking man just leaving the main entrance of the building.  Furious, the husband pushes the refrigerator through the window onto the young man below.  The young man is killed by the refrigerator.  The husband is killed from a heart attack caused by overexertion.  The wife's boyfriend, who was hiding inside the refrigerator, is killed from the fall.",
+    "clue": "1.Large man suspects wife of having an affair\n2.Man's watch found in the apartment\n3.Husband mistakes another man as wife's boyfriend\n4.Husband pushes refrigerator out of window in anger\n5.Three deaths: young man by refrigerator, husband by heart attack, wife's boyfriend inside refrigerator"
+  },
+  {
+    "id": 193,
+    "question": "A man kills his wife, then goes inside his house and kills himself. Why?",
+    "answer": "It's the man's fiftieth birthday, and in celebration of this he plans to kill his wife and move to a new life in another state.  His wife takes him out to dinner; afterward, on their front step, he kills her.  He opens the door, dragging her body in with him, and suddenly all the lights turn on and a group of his friends shout, \"Surprise!\"  Caught red-handed, the man kills himself.",
+    "clue": "1.It's the man's fiftieth birthday\n2.Man planned to start a new life\n3.Wife took him out to dinner\n4.Friends planned a surprise party\n5.He was caught in the act"
+  },
+  {
+    "id": 194,
+    "question": "A man leaves a motel room, goes to his car, honks the horn, and returns. Why?",
+    "answer": "It's the middle of the night.  The man goes outside to get something from his car, but forgets which room he was in.  His wife is deaf, so he honks the car horn loudly, waking up everyone else in the motel.  The other residents all get up and turn on their lights, and the man returns to the one room that remains dark.",
+    "clue": "1.The man forgets his room number.\n2.His wife is deaf.\n3.He honks the horn to identify his room by other residents turning on their lights.\n4.The man's room remains dark because his wife cannot hear the horn."
+  },
+  {
+    "id": 195,
+    "question": "A married couple goes to a movie.  During the movie the husband strangles the wife.  He is able to get her body home without attracting attention. Why?",
+    "answer": "The movie is at a drive-in theater.",
+    "clue": "1.The couple is watching a movie at a drive-in theater.\n2.The husband can transport the wife's body in their car without anyone noticing."
+  },
+  {
+    "id": 196,
+    "question": "A man is sitting suspended over two pressurized containers.  Suddenly, he dies. Why?",
+    "answer": "He's riding a bicycle or motorcycle, and he crashes and dies.",
+    "clue": "1.Man is riding a bicycle or motorcycle\n2.Accident or crash occurs\n3.Fatal injuries lead to his death"
+  },
+  {
+    "id": 197,
+    "question": "A man is dead in a room with a small pile of wood chips and sawdust in the corner. Why?",
+    "answer": "The man is a blind dwarf, the shortest one in the circus.  Another dwarf, jealous because he's not as short, has been sawing small pieces off the other's cane every night.  When he uses his cane each morning, it appears to him that he's grown taller.  Since his only income is from being a circus midget, he decides to kill himself when he gets too tall.",
+    "clue": "1.The man is a blind dwarf in a circus.\n2.Another jealous dwarf is sawing off pieces of the blind dwarf's cane.\n3.The blind man thinks he's growing taller, which affects his employment.\n4.The small pile of wood chips and sawdust is a result of the cane being sawed.\n5.The man chose to commit suicide due to the perceived threat to his career."
+  },
+  {
+    "id": 198,
+    "question": "She grabbed his ring, pulled on it, and dropped it, thereby saving his life. Why?",
+    "answer": "They were skydiving.  He broke his arm as he jumped from the plane by hitting it on the plane door, and he couldn't reach his ripcord with his other arm.  She pulled the ripcord for him.",
+    "clue": "1.They were skydiving.\n2.He broke his arm and couldn't reach his ripcord.\n3.She pulled the ripcord for him."
+  },
+  {
+    "id": 199,
+    "question": "A rope breaks.  A bell rings.  A man dies. Why?",
+    "answer": "A blind man enjoys walking near a cliff and uses the sound of a buoy to gauge his distance from the edge.  One day the buoy's anchor rope breaks, allowing the buoy to drift away from the shore.  When it rings, the man thinks he's further away from the edge than he is, walks over it, and falls to his death.",
+    "clue": "1.The man is blind.\n2.He relies on the buoy sound to gauge distance from the cliff edge.\n3.The buoy's anchor rope broke, causing it to drift away.\n4.The misleading sound caused him to walk over the edge."
+  },
+  {
+    "id": 200,
+    "question": "Joe, wearing a mask and carrying an empty sack, leaves his house.  An hour later he returns with a full sack.  He goes into a room and turns out the lights. Why?",
+    "answer": "Joe is a kid who goes trick-or-treating for Halloween, returns, and goes to sleep.",
+    "clue": "1.Joe is a kid.\n2.It's Halloween night.\n3.He went trick-or-treating.\n4.He turns off the lights to go to sleep."
+  },
+  {
+    "id": 201,
+    "question": "A woman buys a new pair of shoes, goes to work, and dies. Why?",
+    "answer": "The woman is the assistant to a circus knife-thrower, who stands in front of a target as knives are thrown around her. The new shoes have higher heels than she normally wears, causing the thrower to misjudge his aim.",
+    "clue": "1.The woman works in a circus.\n2.She is a knife-thrower's assistant.\n3.The new shoes have higher heels than usual.\n4.The thrower misjudged his aim due to the change in height."
+  },
+  {
+    "id": 202,
+    "question": "A man is found dead in an alley lying in a red pool with a stick near his head. Why?",
+    "answer": "The man died from eating a poisoned popsicle.",
+    "clue": "1.The red pool is melted popsicle.\n2.The stick near his head is the popsicle stick.\n3.He consumed a poisoned popsicle."
+  },
+  {
+    "id": 203,
+    "question": "Two grandmasters palyed five games of chess. Each won the same number of games and lost the same number of games. There were no draws in any of the games. How could this be so? ",
+    "answer": "They were not playing each other.",
+    "clue": "1.They were not playing each other."
+  },
+  {
+    "id": 204,
+    "question": "A man is found dead in a filed. Lying next to him is an unopened package. Why?",
+    "answer": "The man was skydiving and his parachute did not open. The unopened package was his parachute.",
+    "clue": "1.The man was skydiving.\n2.The unopened package is his parachute.\n3.Parachute malfunction led to his death."
+  },
+  {
+    "id": 205,
+    "question": "Tim and Greg were talking.  Tim said, \"The terror of flight.\"  Greg said, \"The gloom of the grave.\"  Greg was arrested. Why?",
+    "answer": "Greg is a German spy during World War II.  Tim, an American, is suspicious of him, so he plays a word-association game with him.  When Tim says, \"The land of the free,\" Greg says, \"The home of the brave.\" When Tim says, \"The terror of flight,\" Greg says, \"The gloom of the grave.\" Any U.S. citizen would know the first verse of the national anthem, but only a spy would have memorized the third.",
+    "clue": "1.Greg is a German spy during World War II.\n2.Tim is an American and suspicious of Greg.\n3.They are playing a word-association game.\n4.The phrases mentioned are from different verses of the national anthem.\n5.Greg's knowledge of the third verse reveals him as a spy."
+  },
+  {
+    "id": 206,
+    "question": "A woman throws something out a window and dies. Why?",
+    "answer": "The object she throws is a boomerang.  It flies out, loops around, comes back, and hits her in the head.",
+    "clue": "1.The object thrown is a boomerang.\n2.The boomerang returns and strikes her.\n3.The impact causes a fatal injury."
+  },
+  {
+    "id": 207,
+    "question": "One night during the second world war, an allied bomber was on a mission over Germany. The plane was in perfect condition and everything on it worked properly. When it had reached its target, the pilot ordered the bomb doors opened. They opened. He then ordered the bombs released. They were released. But the bomb did not fall from the plane. Why should this be so?",
+    "answer": "The bomber was flying upside-down.",
+    "clue": "1.The bomber was flying upside-down during the mission."
+  },
+  {
+    "id": 208,
+    "question": "A writer with an audience of millions insisted that he was never to be interrupted while writing.  After the day when he actually was interrupted, he never wrote again. Why?",
+    "answer": "He was a skywriter whose plane crashed into another plane.",
+    "clue": "1.The writer is a skywriter.\n2.He was involved in a plane crash.\n3.The crash occurred while he was writing in the sky."
+  },
+  {
+    "id": 209,
+    "question": "A dead man lies near a pile of bricks and a beetle on top of a book. Why?",
+    "answer": "The man was an amateur mechanic, the book is a Volkswagen service manual, the beetle is a car, and the pile of bricks is what the car fell off.",
+    "clue": "1.The man was an amateur mechanic.\n2.The book is a Volkswagen service manual.\n3.The beetle refers to a Volkswagen Beetle car.\n4.The car fell off the pile of bricks."
+  },
+  {
+    "id": 210,
+    "question": "Two people are playing cards.  One looks around and realizes he's going to die. Why?",
+    "answer": "The one who looks around sees his own reflection in the window (it's dark outside), but not his companion's.  Thus, he realizes the other is a vampire, and that he's going to be killed by him.",
+    "clue": "1.The setting is dark outside.\n2.One person sees his reflection but not his companion's.\n3.The companion is a vampire.\n4.Vampire is a threat to his life."
+  },
+  {
+    "id": 211,
+    "question": "Two people in a room alone.  One looks around and realizes he's going to die. Why?",
+    "answer": "The two people are Siamese twins.  One wakes up, notices that the other one is dead, and realizes he will die soon, too.",
+    "clue": "1.They are Siamese twins.\n2.One twin has already died.\n3.The surviving twin knows their shared body means he will die soon too."
+  },
+  {
+    "id": 212,
+    "question": "A man was brought before a tribal chief, who asked him a question.  If he had known the answer, he probably would have died.  He didn't, and lived. Why?",
+    "answer": "The native chief asked him, \"What is the third baseman's name in the Abbott and Costello routine 'Who's on First'?\"  The man, who had no idea, said \"I don't know,\" the correct answer.  However, he was a big smart aleck, so if he had known the answer he would have pointed out that \"What\" was the second baseman's name.  The chief, being quite humorless, would have executed him on the spot.",
+    "clue": "1.The question asked by the tribal chief is a reference to Abbott and Costello's routine.\n2.The correct answer is \"I don't know.\"\n3.The man is a smart aleck who would correct the chief if he knew the answer.\n4.The chief is humorless and would execute the man if corrected."
+  },
+  {
+    "id": 213,
+    "question": "A man is found dead in the arctic with a pack on his back. Why?",
+    "answer": "It's a wolf pack; they've killed and eaten (most of) the man.",
+    "clue": "1.The pack refers to a group of wolves.\n2.Wolves are dangerous predators.\n3.The wolves attacked and killed the man."
+  },
+  {
+    "id": 214,
+    "question": "A horse jumps over a tower and lands on a man, who disappears. Why?",
+    "answer": "It's a chess game -- knight takes pawn.",
+    "clue": "1.The story is a metaphor.\n2.The situation involves a chess game.\n3.The horse represents a knight piece.\n4.The man represents a pawn piece."
+  },
+  {
+    "id": 215,
+    "question": "Two men are found dead outside of an igloo. Why?",
+    "answer": "The men have gone spelunking and have taken an Igloo cooler with them so they can have a picnic down in the caves.  They cleverly used dry ice to keep their beer cold, not realizing that as the dry ice sublimed (went from a solid state to a vapor state) it would push the lighter oxygen out of the cave, and they would suffocate.",
+    "clue": "1.The men went spelunking.\n2.They brought an Igloo cooler with dry ice.\n3.Dry ice sublimed and displaced oxygen.\n4.They suffocated due to lack of oxygen."
+  },
+  {
+    "id": 216,
+    "question": "Joe wants to go home but can't, because the man in the mask is waiting for him. Why?",
+    "answer": "A baseball game is going on.  The base-runner sees the catcher waiting at home plate with the ball, so decides to stay at third base to avoid being tagged out.",
+    "clue": "1.Joe is a baseball player.\n2.The \"man in the mask\" refers to the catcher.\n3.Joe is at third base, trying to reach home plate.\n4.Avoiding being tagged out is the reason Joe can't go home."
+  },
+  {
+    "id": 217,
+    "question": "Bruce wins the race, but he gets no trophy. Why?",
+    "answer": "Bruce is a horse.",
+    "clue": "1.Bruce is not a human but an animal.\n2.Trophies are typically awarded to human competitors."
+  },
+  {
+    "id": 218,
+    "question": "At the bottom of the sea there lies a ship worth millions of dollars that may never be recovered. Why?",
+    "answer": "The Eagle landed in the Sea of Tranquility and will likely remain there for the foreseeable future.",
+    "clue": "1.The ship is not an actual ship, but a spacecraft called \"The Eagle.\"\n2.It landed in the Sea of Tranquility, which is a location on the moon.\n3.Recovering the spacecraft is not feasible with current technology and resources."
+  },
+  {
+    "id": 219,
+    "question": "A man walks into a room, shoots, and kills himself. Why?",
+    "answer": "The man walks into a casino and goes to the craps table.  He bets all the money he owns, shoots craps, and loses.  Now flat broke, he becomes despondent and commits suicide.",
+    "clue": "1.The man was in a casino.\n2.He bet all his money on a game of craps.\n3.He lost everything in the game.\n4.Being financially ruined led to his despair and suicide."
+  },
+  {
+    "id": 220,
+    "question": "Adults are holding children, waiting their turn.  The children are handed (one at a time, usually) to a man, who holds them while a woman shoots them.  If the child is crying, the man tries to stop the crying before the child is shot. Why?",
+    "answer": "Kids are getting their pictures taken with Santa.",
+    "clue": "1.The man is dressed as Santa Claus.\n2.They are at a festive event or location.\n3.The \"shooting\" refers to taking photographs.\n4.The reason for stopping the crying is to capture a happy or smiling picture."
+  },
+  {
+    "id": 221,
+    "question": "A train pulls into a station, but none of the waiting passengers move. Why?",
+    "answer": "It's a model train set.",
+    "clue": "1.The train is a miniature.\n2.The passengers are part of a model train set."
+  },
+  {
+    "id": 222,
+    "question": "One of Michael\u2019s dearest loved ones binds him to a chair, but Michael doesn't mind. Why?",
+    "answer": "Michael is a kid. The chair is a car seat. One of Michael\u2019s parents put his seatbelt on for him.",
+    "clue": "1.Michael is a kid.\n2.The chair is a car seat.\n3.One of Michael's parents is securing him with a seatbelt for safety."
+  },
+  {
+    "id": 223,
+    "question": "A hunter aimed his gun carefully and fired. Seconds later, he realized his mistake. Minutes later, he was dead. What happened?",
+    "answer": "He hunted in snow-capped mountains. The shot provoked an avalanche, which covered the man. He died of strangulation.",
+    "clue": "1.Hunter is in a snowy mountain area.\n2.The sound of the gunshot triggered an avalanche\n3.Avalanche caused his death by suffocation"
+  },
+  {
+    "id": 224,
+    "question": "A man is driving his car while listening to the radio when suddenly the radio goes silent. He then decides to leave the road and throw himself off the top of a cliff. Why?",
+    "answer": "The man was a radio broadcaster who had commited a murder. He had left a recorded radio broadcast live as an alibi. Realizing that the program he had prepared had stopped airing accidentally and that they would know that he was the culprit, he decided to end his life.",
+    "clue": "1.The man is a radio broadcaster.\n2.He committed a murder and set up a recorded broadcast as an alibi.\n3.The radio going silent indicates his alibi has failed.\n4.He decides to take his own life to avoid facing the consequences."
+  },
+  {
+    "id": 225,
+    "question": "A young woman has her photo taken with her grandfather, but they have never met before, and neither of them is aware of their relationship. Why?",
+    "answer": "The woman is a student in medical school. She has her photo taken with a human skeleton in the classroom, used for instruction. She does not know that the skeleton is that of her grandfather, who donated his body to science.",
+    "clue": "1.The woman is a medical student.\n2.The \"grandfather\" is a human skeleton in the classroom.\n3.Her grandfather donated his body to science.\n4.Neither of them knows about their relationship."
+  }
+]

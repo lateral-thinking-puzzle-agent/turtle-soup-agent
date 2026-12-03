@@ -218,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local reference checkout and generated evaluation records
+/upstream/
+/data/results/

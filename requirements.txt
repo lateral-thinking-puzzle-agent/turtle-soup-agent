@@ -1,0 +1,2 @@
+# API baseline and tests use only the Python 3.10+ standard library.
+# Historical BloomChat/Llama2 GPU backends are retained as reference only.
