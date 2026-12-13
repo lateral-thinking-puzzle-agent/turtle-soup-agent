@@ -114,6 +114,7 @@ def main(argv=None):
     config = {key: getattr(args, key) for key in ('player', 'host', 'language', 'max_turns', 'clues_mode', 'offline', 'skip_eval')}
     for role in ('player', 'host'):
         config[role + '_model'] = os.environ.get(f'LATEVAL_{getattr(args, role).upper()}_MODEL') or os.environ.get('OPENAI_MODEL', '')
+        config[role + '_base_url'] = os.environ.get(f'LATEVAL_{getattr(args, role).upper()}_BASE_URL') or os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1')
     config['base_url'] = os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1')
     template = load_file(ROOT / 'data' / 'prompt_template' / f'{args.language}.json')
     puzzles = load_file(ROOT / 'data' / f'{args.language.lower()}.json')[:args.number_control]

@@ -39,6 +39,14 @@ Copy-Item .env.example .env
 
 `gpt35` 和 `gpt4` 是兼容上游的别名，实际模型由 `.env` 的 `OPENAI_MODEL` 决定。可用 `LATEVAL_GPT35_MODEL`、`LATEVAL_GPT4_MODEL` 分别覆盖；程序不会把别名当作服务商真实模型名。
 
+两家服务可分别配置 `LATEVAL_GPT35_API_KEY/BASE_URL/MODEL` 和 `LATEVAL_GPT4_API_KEY/BASE_URL/MODEL`。例如用 `--player gpt35 --host gpt4`，即可让 Player 使用 DeepSeek 官方服务、Host 使用另一家兼容接口。各别名的密钥与地址优先于公共 `OPENAI_*` 配置。运行 `powershell -STA -File scripts/enter-keys.ps1` 可用本机密码框输入密钥。设置环境变量 `LATEVAL_TRACE=1` 可查看各次调用请求及返回的模型名，不显示密钥。
+
+汇总已保存的真实记录：
+
+```powershell
+.\.venv\Scripts\python.exe scripts/summarize_baseline.py data/results/live/你的结果文件.json
+```
+
 参数说明：
 
 - `--language Chinese|English`：双语数据，支持小写输入。

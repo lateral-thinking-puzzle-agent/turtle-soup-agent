@@ -1,5 +1,6 @@
 """Dependency-free OpenAI-compatible Chat Completions adapter."""
 import json
+import http.client
 import os
 import time
 import urllib.error
@@ -22,11 +23,12 @@ def load_env():
 
 def messages(history, temperature=0.9, top_p=0.95, alias="gpt35"):
     load_env()
-    key = os.environ.get("OPENAI_API_KEY")
+    prefix = f"LATEVAL_{alias.upper()}_"
+    key = os.environ.get(prefix + "API_KEY") or os.environ.get("OPENAI_API_KEY")
     model = os.environ.get(f"LATEVAL_{alias.upper()}_MODEL") or os.environ.get("OPENAI_MODEL")
     if not key or not model:
         raise ValueError("请在 .env 中设置 OPENAI_API_KEY 和 OPENAI_MODEL，或用 --offline 验证流程。")
-    base = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
+    base = (os.environ.get(prefix + "BASE_URL") or os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")).rstrip("/")
     body = json.dumps({"model": model, "messages": history,
                        "temperature": temperature, "top_p": top_p}, ensure_ascii=False).encode("utf-8")
     retries = int(os.environ.get("LATEVAL_MAX_RETRIES", "2"))
@@ -37,6 +39,8 @@ def messages(history, temperature=0.9, top_p=0.95, alias="gpt35"):
             with urllib.request.urlopen(request, timeout=float(os.environ.get("LATEVAL_TIMEOUT", "90"))) as response:
                 result = json.load(response)
             choice = result["choices"][0]
+            if os.environ.get("LATEVAL_TRACE") == "1":
+                print(f"API alias={alias} requested={model} returned={result.get('model', 'unknown')} finish={choice.get('finish_reason', 'unknown')}", flush=True)
             if choice.get("finish_reason") == "content_filter":
                 return "{INVALID}"
             content = choice["message"]["content"]
@@ -50,7 +54,7 @@ def messages(history, temperature=0.9, top_p=0.95, alias="gpt35"):
         except urllib.error.HTTPError as exc:
             if exc.code not in (429, 500, 502, 503, 504) or attempt == retries:
                 raise RuntimeError(f"模型 API HTTP {exc.code}；请检查地址、模型、配额和授权。") from None
-        except (urllib.error.URLError, TimeoutError):
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead):
             if attempt == retries:
                 raise RuntimeError("模型 API 连接失败或超时；请检查网络和代理。") from None
         time.sleep(2 ** attempt)
