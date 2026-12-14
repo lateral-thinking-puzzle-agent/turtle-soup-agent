@@ -1,7 +1,7 @@
-import time
 class Player:
     def __init__(self,mode):
         self.mode = mode
+        self.selector = None
         self.mess_list = []
         if mode in ["gpt35", "gpt4","llama2_70b_chat","bloomchat_176b"]:
             self.mess_list.append({"role": "system", "content": "You are a player."})
@@ -10,9 +10,12 @@ class Player:
         self.mess_list.append({"role": "user", "content": query})
     def add_output(self,output):
         self.mess_list.append({"role": "assistant", "content": output})
-    def query_player(self,query):
+    def query_player(self, query, *, force_answer=False):
         self.add_query(query)
-        out = self.api_func(self.mess_list)
+        if self.selector and not force_answer:
+            out = self.selector.select(self.api_func, self.mess_list)
+        else:
+            out = self.api_func(self.mess_list)
         self.add_output(out)
         return out
     def get_api(self):

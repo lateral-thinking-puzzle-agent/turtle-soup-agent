@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 from chat_api.compatible import USAGE, load_env
 from src.host import Host
+from src import question_selection as selection
 from src.player import Player
 from src.evaluate import Eval
 
@@ -35,6 +36,14 @@ def offline_api(role, language):
         calls += 1
         chinese = language == 'Chinese'
         if role == 'player':
+            if history[0]['content'] == selection.PROMPT:
+                if calls > 1:
+                    return json.dumps(dict(action='answer', answer='意外' if chinese else 'Accident'))
+                return json.dumps(dict(action='ask', hypotheses=['A', 'B'], candidates=[
+                    dict(question='天气有关吗？' if chinese else 'Was weather relevant?',
+                         predictions=['no', 'no'], relevance=0.5),
+                    dict(question='这是意外吗？' if chinese else 'Was it an accident?',
+                         predictions=['yes', 'no'], relevance=1)]))
             if calls == 1:
                 return '问题1：这与意外事故有关吗？' if chinese else 'Question 1: Was it an accident?'
             return '答案：这是一起意外。' if chinese else 'Answer: It was an accident.'
@@ -58,6 +67,10 @@ def play(item, template, args):
     used_clues = clues if args.clues_mode == 'all' else clues[:len(clues)//2]
     player_now = fill(template['prompt_player' if args.clues_mode == 'zero' else 'prompt_player_clue'],
                       question=item['question'], clue='\n'.join(used_clues))
+    if getattr(args, 'enable_selection', False):
+        player.selector = selection.QuestionSelector(
+            item['question'], [] if args.clues_mode == 'zero' else used_clues,
+            args.language, args.num_candidates)
     score, question_turns, invalid, final_answer = None, 0, False, ''
     for _ in range(args.max_turns):
         player_get = player.query_player(player_now)
@@ -67,6 +80,8 @@ def play(item, template, args):
         is_answer = bool(re.search(r'(?:Answer|答案)\s*[:：]', player_get, re.I))
         question_turns += int(not is_answer)
         host_get = host.query_host(player_get)
+        if player.selector:
+            player.selector.trace[-1]['host_response'] = host_get
         score = parse_score(host_get)
         if is_answer:
             final_answer = player_get
@@ -74,13 +89,15 @@ def play(item, template, args):
             break
         player_now = host_get
     if score is None and not invalid and not final_answer:
-        final_answer = player.query_player(fill(template['prompt_tail_player'], Get=host_get))
+        final_answer = player.query_player(fill(template['prompt_tail_player'], Get=host_get), force_answer=True)
         if final_answer in ('{INVALID}', '{REPEAT}'):
             invalid = True
         else:
             host_get = host.query_host(final_answer)
             score = parse_score(host_get)
     result = dict(item)
+    if player.selector:
+        result['selection_trace'] = player.selector.trace
     result.update(valid=not invalid and score is not None, score=score,
                   question_turns=question_turns, final_answer=final_answer,
                   offline=args.offline, success=(score == 5) if not args.offline else None)
@@ -109,16 +126,22 @@ def main(argv=None):
     parser.add_argument('--offline', action='store_true', help='仅验证流程，不调用模型')
     parser.add_argument('--skip-eval', action='store_true', help='跳过额外的线索覆盖率评测调用')
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--enable-selection', action='store_true')
+    parser.add_argument('--num-candidates', type=positive, default=4)
     args = parser.parse_args(argv)
     load_env()
     config = {key: getattr(args, key) for key in ('player', 'host', 'language', 'max_turns', 'clues_mode', 'offline', 'skip_eval')}
+    if args.enable_selection:
+        config.update(selection_version=selection.VERSION, num_candidates=args.num_candidates,
+                      weights=list(selection.WEIGHTS), duplicate_threshold=selection.DUPLICATE)
     for role in ('player', 'host'):
         config[role + '_model'] = os.environ.get(f'LATEVAL_{getattr(args, role).upper()}_MODEL') or os.environ.get('OPENAI_MODEL', '')
         config[role + '_base_url'] = os.environ.get(f'LATEVAL_{getattr(args, role).upper()}_BASE_URL') or os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1')
     config['base_url'] = os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1')
     template = load_file(ROOT / 'data' / 'prompt_template' / f'{args.language}.json')
     puzzles = load_file(ROOT / 'data' / f'{args.language.lower()}.json')[:args.number_control]
-    output = args.output or ROOT / 'data/results' / ('offline' if args.offline else 'live') / f'{args.language}_{args.player}_{args.host}_{args.clues_mode}.json'
+    suffix = f'_selection_k{args.num_candidates}' if args.enable_selection else ''
+    output = args.output or ROOT / 'data/results' / ('offline' if args.offline else 'live') / f'{args.language}_{args.player}_{args.host}_{args.clues_mode}{suffix}.json'
     output.parent.mkdir(parents=True, exist_ok=True)
     results = load_file(output) if output.exists() else []
     if any(row.get('config') != config for row in results):
