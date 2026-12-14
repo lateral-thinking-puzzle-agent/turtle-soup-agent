@@ -7,6 +7,7 @@ from pathlib import Path
 from chat_api.compatible import USAGE, load_env
 from src.host import Host
 from src import question_selection as selection
+from src import question_selection_v2 as v2
 from src.player import Player
 from src.evaluate import Eval
 
@@ -36,6 +37,15 @@ def offline_api(role, language):
         calls += 1
         chinese = language == 'Chinese'
         if role == 'player':
+            if history[0]['content'] == v2.PROMPT:
+                if calls > 1:
+                    return json.dumps(dict(action='answer', answer='意外' if chinese else 'Accident',
+                                           core=True, causal=True, consistent=True))
+                return json.dumps(dict(action='ask', hypotheses=['A', 'B'], candidates=[
+                    dict(question='天气有关吗？' if chinese else 'Was weather relevant?',
+                         pred='NN', C=0.3, R=0.3, P=0, type='best', fact=['weather', 'affects', 'event']),
+                    dict(question='这是意外吗？' if chinese else 'Was it an accident?',
+                         pred='YN', C=1, R=1, P=0.7, type='premise', fact=['event', 'is', 'accident'])]))
             if history[0]['content'] == selection.PROMPT:
                 if calls > 1:
                     return json.dumps(dict(action='answer', answer='意外' if chinese else 'Accident'))
@@ -68,9 +78,11 @@ def play(item, template, args):
     player_now = fill(template['prompt_player' if args.clues_mode == 'zero' else 'prompt_player_clue'],
                       question=item['question'], clue='\n'.join(used_clues))
     if getattr(args, 'enable_selection', False):
-        player.selector = selection.QuestionSelector(
+        selector = v2 if getattr(args, 'selection_version', 1) == 2 else selection
+        options = dict(max_turns=args.max_turns) if selector is v2 else {}
+        player.selector = selector.QuestionSelector(
             item['question'], [] if args.clues_mode == 'zero' else used_clues,
-            args.language, args.num_candidates)
+            args.language, args.num_candidates, **options)
     score, question_turns, invalid, final_answer = None, 0, False, ''
     for _ in range(args.max_turns):
         player_get = player.query_player(player_now)
@@ -89,7 +101,10 @@ def play(item, template, args):
             break
         player_now = host_get
     if score is None and not invalid and not final_answer:
-        final_answer = player.query_player(fill(template['prompt_tail_player'], Get=host_get), force_answer=True)
+        tail = fill(template['prompt_tail_player'], Get=host_get)
+        if isinstance(player.selector, v2.QuestionSelector):
+            tail += '\n' + player.selector.final_instruction()
+        final_answer = player.query_player(tail, force_answer=True)
         if final_answer in ('{INVALID}', '{REPEAT}'):
             invalid = True
         else:
@@ -128,10 +143,14 @@ def main(argv=None):
     parser.add_argument('--output', type=Path)
     parser.add_argument('--enable-selection', action='store_true')
     parser.add_argument('--num-candidates', type=positive, default=4)
+    parser.add_argument('--selection-version', type=int, choices=[1, 2], default=1)
     args = parser.parse_args(argv)
     load_env()
     config = {key: getattr(args, key) for key in ('player', 'host', 'language', 'max_turns', 'clues_mode', 'offline', 'skip_eval')}
-    if args.enable_selection:
+    if args.enable_selection and args.selection_version == 2:
+        config.update(selection_version=v2.VERSION, num_candidates=args.num_candidates,
+                      phase_weights=v2.WEIGHTS)
+    elif args.enable_selection:
         config.update(selection_version=selection.VERSION, num_candidates=args.num_candidates,
                       weights=list(selection.WEIGHTS), duplicate_threshold=selection.DUPLICATE)
     for role in ('player', 'host'):
@@ -141,6 +160,8 @@ def main(argv=None):
     template = load_file(ROOT / 'data' / 'prompt_template' / f'{args.language}.json')
     puzzles = load_file(ROOT / 'data' / f'{args.language.lower()}.json')[:args.number_control]
     suffix = f'_selection_k{args.num_candidates}' if args.enable_selection else ''
+    if args.enable_selection and args.selection_version == 2:
+        suffix = f'_selection_v2_k{args.num_candidates}'
     output = args.output or ROOT / 'data/results' / ('offline' if args.offline else 'live') / f'{args.language}_{args.player}_{args.host}_{args.clues_mode}{suffix}.json'
     output.parent.mkdir(parents=True, exist_ok=True)
     results = load_file(output) if output.exists() else []
