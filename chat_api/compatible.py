@@ -29,8 +29,12 @@ def messages(history, temperature=0.9, top_p=0.95, alias="gpt35"):
     if not key or not model:
         raise ValueError("请在 .env 中设置 OPENAI_API_KEY 和 OPENAI_MODEL，或用 --offline 验证流程。")
     base = (os.environ.get(prefix + "BASE_URL") or os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")).rstrip("/")
-    body = json.dumps({"model": model, "messages": history,
-                       "temperature": temperature, "top_p": top_p}, ensure_ascii=False).encode("utf-8")
+    payload = {"model": model, "messages": history,
+               "temperature": temperature, "top_p": top_p}
+    reasoning_effort = os.environ.get(prefix + "REASONING_EFFORT")
+    if reasoning_effort:
+        payload["reasoning_effort"] = reasoning_effort
+    body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     retries = int(os.environ.get("LATEVAL_MAX_RETRIES", "2"))
     for attempt in range(retries + 1):
         request = urllib.request.Request(base + "/chat/completions", data=body,

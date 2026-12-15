@@ -8,6 +8,7 @@ from chat_api.compatible import USAGE, load_env
 from src.host import Host
 from src import question_selection as selection
 from src import question_selection_v2 as v2
+from src import question_selection_v3 as v3
 from src.player import Player
 from src.evaluate import Eval
 
@@ -37,6 +38,13 @@ def offline_api(role, language):
         calls += 1
         chinese = language == 'Chinese'
         if role == 'player':
+            if history[0]['content'] == v3.PROMPT:
+                if calls > 1:
+                    return json.dumps(dict(answer='意外' if chinese else 'Accident', gap=''))
+                return json.dumps(dict(hypotheses=['A', 'B'], candidates=[
+                    dict(type='premise', question='这是意外吗？' if chinese else 'Was it an accident?', pred='YN'),
+                    dict(type='cause', question='天气有关吗？' if chinese else 'Was weather relevant?', pred='NN'),
+                    dict(type='alternative', question='有人迟到吗？' if chinese else 'Was someone late?', pred='UU')]))
             if history[0]['content'] == v2.PROMPT:
                 if calls > 1:
                     return json.dumps(dict(action='answer', answer='意外' if chinese else 'Accident',
@@ -78,8 +86,8 @@ def play(item, template, args):
     player_now = fill(template['prompt_player' if args.clues_mode == 'zero' else 'prompt_player_clue'],
                       question=item['question'], clue='\n'.join(used_clues))
     if getattr(args, 'enable_selection', False):
-        selector = v2 if getattr(args, 'selection_version', 1) == 2 else selection
-        options = dict(max_turns=args.max_turns) if selector is v2 else {}
+        selector = {1: selection, 2: v2, 3: v3}[getattr(args, 'selection_version', 1)]
+        options = dict(max_turns=args.max_turns) if selector in (v2, v3) else {}
         player.selector = selector.QuestionSelector(
             item['question'], [] if args.clues_mode == 'zero' else used_clues,
             args.language, args.num_candidates, **options)
@@ -142,26 +150,36 @@ def main(argv=None):
     parser.add_argument('--skip-eval', action='store_true', help='跳过额外的线索覆盖率评测调用')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--enable-selection', action='store_true')
-    parser.add_argument('--num-candidates', type=positive, default=4)
-    parser.add_argument('--selection-version', type=int, choices=[1, 2], default=1)
+    parser.add_argument('--num-candidates', type=positive, default=None)
+    parser.add_argument('--selection-version', type=int, choices=[1, 2, 3], default=1)
     args = parser.parse_args(argv)
+    if args.num_candidates is None:
+        args.num_candidates = 3 if args.selection_version == 3 else 4
+    if args.enable_selection and args.selection_version == 3 and args.num_candidates != 3:
+        parser.error('V3 uses one candidate per role (--num-candidates 3)')
     load_env()
     config = {key: getattr(args, key) for key in ('player', 'host', 'language', 'max_turns', 'clues_mode', 'offline', 'skip_eval')}
-    if args.enable_selection and args.selection_version == 2:
+    if args.enable_selection and args.selection_version == 3:
+        config.update(selection_version=v3.VERSION, num_candidates=args.num_candidates,
+                      phase_preferences=v3.PREFERENCES)
+    elif args.enable_selection and args.selection_version == 2:
         config.update(selection_version=v2.VERSION, num_candidates=args.num_candidates,
                       phase_weights=v2.WEIGHTS)
     elif args.enable_selection:
         config.update(selection_version=selection.VERSION, num_candidates=args.num_candidates,
                       weights=list(selection.WEIGHTS), duplicate_threshold=selection.DUPLICATE)
     for role in ('player', 'host'):
+        effort = os.environ.get(f'LATEVAL_{getattr(args, role).upper()}_REASONING_EFFORT')
+        if effort:
+            config[role + '_reasoning_effort'] = effort
         config[role + '_model'] = os.environ.get(f'LATEVAL_{getattr(args, role).upper()}_MODEL') or os.environ.get('OPENAI_MODEL', '')
         config[role + '_base_url'] = os.environ.get(f'LATEVAL_{getattr(args, role).upper()}_BASE_URL') or os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1')
     config['base_url'] = os.environ.get('OPENAI_BASE_URL', 'https://api.openai.com/v1')
     template = load_file(ROOT / 'data' / 'prompt_template' / f'{args.language}.json')
     puzzles = load_file(ROOT / 'data' / f'{args.language.lower()}.json')[:args.number_control]
     suffix = f'_selection_k{args.num_candidates}' if args.enable_selection else ''
-    if args.enable_selection and args.selection_version == 2:
-        suffix = f'_selection_v2_k{args.num_candidates}'
+    if args.enable_selection and args.selection_version in (2, 3):
+        suffix = f'_selection_v{args.selection_version}_k{args.num_candidates}'
     output = args.output or ROOT / 'data/results' / ('offline' if args.offline else 'live') / f'{args.language}_{args.player}_{args.host}_{args.clues_mode}{suffix}.json'
     output.parent.mkdir(parents=True, exist_ok=True)
     results = load_file(output) if output.exists() else []
