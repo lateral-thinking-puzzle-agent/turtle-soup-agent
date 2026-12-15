@@ -2,7 +2,7 @@ import json
 import unittest
 from unittest.mock import Mock
 
-from src.question_selection_v3 import QuestionSelector, rank, strategy
+from src.question_selection_v3 import PROMPT, QuestionSelector, rank, strategy
 
 
 class V3Tests(unittest.TestCase):
@@ -37,3 +37,18 @@ class V3Tests(unittest.TestCase):
         api.return_value = json.dumps(dict(answer="完整解释", gap=""))
         self.assertEqual(QuestionSelector("汤面", [], "Chinese", 3, 20).select(api, messages[:2]),
                          "答案：完整解释")
+
+    def test_prompt_example_and_verification(self):
+        proposal = json.loads(PROMPT[PROMPT.index("{"):])
+        self.assertEqual(len(proposal["hypotheses"]), 3)
+        questions = proposal["candidates"]
+        self.assertEqual([q["type"] for q in questions], ["premise", "cause", "alternative"])
+        for q in questions:
+            self.assertRegex(q["pred"], r"^[YNIU]{3}$")
+        self.assertEqual((proposal["answer"], proposal["gap"]), ("", ""))
+        proposal.update(answer="暂定故事", gap=questions[2]["question"])
+        player = QuestionSelector("汤面", [], "Chinese", 3, 20)
+        api = Mock(return_value=json.dumps(proposal))
+        self.assertEqual(player.select(api, [{}, {}]), "问题1：" + proposal["gap"])
+        self.assertEqual(player.trace[-1]["action"], "verify")
+        self.assertTrue(player.trace[-1]["candidates"][2]["selected"])

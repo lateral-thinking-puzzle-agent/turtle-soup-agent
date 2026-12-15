@@ -41,10 +41,10 @@ def offline_api(role, language):
             if history[0]['content'] == v3.PROMPT:
                 if calls > 1:
                     return json.dumps(dict(answer='意外' if chinese else 'Accident', gap=''))
-                return json.dumps(dict(hypotheses=['A', 'B'], candidates=[
-                    dict(type='premise', question='这是意外吗？' if chinese else 'Was it an accident?', pred='YN'),
-                    dict(type='cause', question='天气有关吗？' if chinese else 'Was weather relevant?', pred='NN'),
-                    dict(type='alternative', question='有人迟到吗？' if chinese else 'Was someone late?', pred='UU')]))
+                return json.dumps(dict(hypotheses=['A', 'B', 'C'], candidates=[
+                    dict(type='premise', question='这是意外吗？' if chinese else 'Was it an accident?', pred='YNN'),
+                    dict(type='cause', question='天气有关吗？' if chinese else 'Was weather relevant?', pred='NNN'),
+                    dict(type='alternative', question='有人迟到吗？' if chinese else 'Was someone late?', pred='UUU')], answer='', gap=''))
             if history[0]['content'] == v2.PROMPT:
                 if calls > 1:
                     return json.dumps(dict(action='answer', answer='意外' if chinese else 'Accident',
@@ -161,7 +161,7 @@ def main(argv=None):
     config = {key: getattr(args, key) for key in ('player', 'host', 'language', 'max_turns', 'clues_mode', 'offline', 'skip_eval')}
     if args.enable_selection and args.selection_version == 3:
         config.update(selection_version=v3.VERSION, num_candidates=args.num_candidates,
-                      phase_preferences=v3.PREFERENCES)
+                      phase_preferences=v3.PREFERENCES, prompt_version=v3.PROMPT_VERSION)
     elif args.enable_selection and args.selection_version == 2:
         config.update(selection_version=v2.VERSION, num_candidates=args.num_candidates,
                       phase_weights=v2.WEIGHTS)
@@ -179,7 +179,8 @@ def main(argv=None):
     puzzles = load_file(ROOT / 'data' / f'{args.language.lower()}.json')[:args.number_control]
     suffix = f'_selection_k{args.num_candidates}' if args.enable_selection else ''
     if args.enable_selection and args.selection_version in (2, 3):
-        suffix = f'_selection_v{args.selection_version}_k{args.num_candidates}'
+        version = v3.PROMPT_VERSION if args.selection_version == 3 else args.selection_version
+        suffix = f'_selection_v{version}_k{args.num_candidates}'
     output = args.output or ROOT / 'data/results' / ('offline' if args.offline else 'live') / f'{args.language}_{args.player}_{args.host}_{args.clues_mode}{suffix}.json'
     output.parent.mkdir(parents=True, exist_ok=True)
     results = load_file(output) if output.exists() else []
