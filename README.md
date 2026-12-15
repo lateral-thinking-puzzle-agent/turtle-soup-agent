@@ -1,51 +1,97 @@
-# 海龟汤推理 Agent：LatEval 基线复现
+# 海龟汤推理 Agent · LatEval 与 V3.2 按需纠偏
 
-参考 [THUKElab/LatEval](https://github.com/THUKElab/LatEval)，已复制原始代码、双语数据与提示词，并修复 API 和评测流程的运行问题。来源版本与修改边界见 [docs/UPSTREAM.md](docs/UPSTREAM.md)。本次实现原始基线；结构化记忆和候选问题优化留待后续实现。
+项目基于 [THUKElab/LatEval](https://github.com/THUKElab/LatEval)，包含双语题库、原始游戏提示词、API 适配和评测工具。来源与修改范围见 [上游说明](docs/UPSTREAM.md)。
 
-## 环境
+V3.2 尝试解决玩家沿同一错误方向持续提问的问题。**每段连续否定达到五次后，玩家用一次高思考强度请求生成三个新问题，再用普通模式选出一问。** 其他轮次沿用 Baseline，默认运行仍为 Baseline。
 
-Python 3.10+，默认 API 基线与测试仅依赖标准库。已在当前目录创建 `.venv`，无需安装 GPU 依赖。
+## 一次纠偏是怎样发生的
 
-重建环境（需要本机可用的 Python）：
+假设第 1 至 5 轮的回答都是“不是”，且还有提问次数。
 
-```powershell
-python -m venv .venv
-```
+1. **判断是否触发。** 第 6 轮开始前，本地程序检查真实反馈。只有“不是”或“否”计入连续否定。“是”和“与此无关”都会打断计数。
+2. **生成候选。** Player 临时使用 `reasoning_effort=high`，根据汤面和公开问答检查未验证的前提，提出三个方向不同的是否问题。生成请求看不到汤底、主持人的评分理由或未来问答。
+3. **选出一问。** 本地过滤格式错误、与历史或其他候选归一化后相同的问题。至少两个合格时，程序按汤面与轮次打乱顺序，另用一次 `none` 请求选出编号。只有选中的问题进入正式对话。
+4. **恢复普通模式。** 第 7 轮恢复原始 Player 调用。即使第 6 轮仍然得到否定，同一段连续否定也不会再次触发。计数中断后，新一段连续五次否定可以再次触发。
+5. **结束游戏。** 普通轮次可直接交卷，到达上限后沿用 Baseline 的强制作答提示词。纠偏不会增加可向 Host 提问的次数。
 
-## 先验证流程（不需要密钥）
+只有一个有效候选时直接使用。投票编号无效时选择生成顺序中第一个合格候选，没有有效候选时回退到一次普通 Player 调用。正常纠偏轮比普通提问多一次 Player 请求。触发阈值是实验设定，连续否定也可能发生在有效的排除过程中。
 
-```powershell
-.\.venv\Scripts\python.exe -m src.game --offline --language Chinese --number_control 2 --max_turns 2
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
+| 代码入口 | 职责 |
+|---|---|
+| [src/correction_v32.py](src/correction_v32.py) | 连续否定检测、生成与选择、候选记录 |
+| [src/game.py](src/game.py) | 游戏循环、恢复历史、轮数限制及评分 |
+| [scripts/replay_correction.py](scripts/replay_correction.py) | 根据已保存的 Baseline 找到首次触发位置并续跑 |
+| [tests/test_correction_v32.py](tests/test_correction_v32.py) | 验证触发边界、请求强度切换和评分隔离 |
 
-离线模式使用固定回复，验证交互、保存和评分解析，不代表真实模型效果，结果中的 `success` 为 `null`。离线记录保存到 `data/results/offline/`。
+## 快速开始
 
-## 运行真实模型
-
-```powershell
-Copy-Item .env.example .env
-```
-
-编辑 `.env`，填写 `OPENAI_API_KEY`、`OPENAI_MODEL` 和服务商的 `OPENAI_BASE_URL`（一般以 `/v1` 结尾）。程序调用 `{OPENAI_BASE_URL}/chat/completions`，需要服务支持 `messages`、`temperature`、`top_p` 参数；Azure 原生专用接口不在此适配范围内。
+在项目根目录使用 Python 3.10+。以下 PowerShell 命令只需标准库，离线模式使用固定回复，得分不代表真实模型表现。
 
 ```powershell
-# 先用一道题验证真实接口；zero 模式默认还会调用模型评估线索覆盖率
-.\.venv\Scripts\python.exe -m src.game --player gpt35 --host gpt35 --language Chinese --max_turns 20 --number_control 1 --clues_mode zero
-
-# 50 道题的基线实验（产生 API 费用）
-.\.venv\Scripts\python.exe -m src.game --player gpt35 --host gpt35 --language Chinese --max_turns 20 --number_control 50 --clues_mode zero
+python -m unittest discover -s tests -v
+python -m src.game --offline --player gpt35 --host gpt4 --language Chinese --clues_mode zero --adaptive-correction --number_control 2
 ```
 
-`gpt35` 和 `gpt4` 是兼容上游的别名，实际模型由 `.env` 的 `OPENAI_MODEL` 决定。可用 `LATEVAL_GPT35_MODEL`、`LATEVAL_GPT4_MODEL` 分别覆盖；程序不会把别名当作服务商真实模型名。
+### 配置真实模型
 
-两家服务可分别配置 `LATEVAL_GPT35_API_KEY/BASE_URL/MODEL` 和 `LATEVAL_GPT4_API_KEY/BASE_URL/MODEL`。例如用 `--player gpt35 --host gpt4`，即可让 Player 使用 DeepSeek 官方服务、Host 使用另一家兼容接口。各别名的密钥与地址优先于公共 `OPENAI_*` 配置。运行 `powershell -STA -File scripts/enter-keys.ps1` 可用本机密码框输入密钥。设置环境变量 `LATEVAL_TRACE=1` 可查看各次调用请求及返回的模型名，不显示密钥。
+首次配置时将 [.env.example](.env.example) 复制为 `.env`，填写自己的密钥。不要提交密钥或原始评测记录。`gpt35` 和 `gpt4` 是程序内的角色别名。以下是本轮实验的配置。
 
-汇总已保存的真实记录：
+```dotenv
+LATEVAL_GPT35_API_KEY=<Player 密钥>
+LATEVAL_GPT35_BASE_URL=https://api.deepseek.com
+LATEVAL_GPT35_MODEL=deepseek-v4-flash
+LATEVAL_GPT35_REASONING_EFFORT=none
+LATEVAL_GPT4_API_KEY=<Host 密钥>
+LATEVAL_GPT4_BASE_URL=https://api.deepseek.com
+LATEVAL_GPT4_MODEL=deepseek-v4-flash
+LATEVAL_GPT4_REASONING_EFFORT=high
+LATEVAL_TIMEOUT=180
+LATEVAL_MAX_RETRIES=2
+```
+
+### 从头运行
+
+下列命令会调用付费 API。V3.2 目前支持中文、零初始线索、`gpt35` Player。使用 `--adaptive-correction` 开启，不与旧版本的 `--enable-selection` 同用。两组分别保存，重复使用同一输出文件会跳过已完成的题目。
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/summarize_baseline.py data/results/live/你的结果文件.json
+$baseline = 'data/results/live/baseline_zh50.json'
+python -m src.game --player gpt35 --host gpt4 --language Chinese --clues_mode zero --max_turns 20 --number_control 50 --output $baseline
+python -m src.game --player gpt35 --host gpt4 --language Chinese --clues_mode zero --max_turns 20 --number_control 50 --adaptive-correction --output data/results/live/v32_full.json
 ```
+
+### 从 Baseline 的首次触发点续跑
+
+已有真实基线时，将 `$baseline` 指向本地 JSON，无需重跑前面的问答。脚本只取有触发点且仍有提问预算的题，核对双方历史后截断，保留原来的轮数预算。后续触发根据新反馈重新计算。新生成的基线可能有不同的触发题目和轮次。
+
+```powershell
+$baseline = 'data/results/live/baseline_zh50.json'
+# 使用真实历史和固定回复做离线检查
+python -m scripts.replay_correction --baseline $baseline --exclude-id 20 --offline --output data/results/offline/v32_replay.json
+# 真实续跑会产生费用，可追加 --only-id 单独选择一道符合条件的题
+python -m scripts.replay_correction --baseline $baseline --exclude-id 20 --output data/results/live/v32_replay.json
+python -m scripts.summarize_selection data/results/live/v32_replay.json
+```
+
+历史输入应使用与本次模型、地址和思考配置一致的中文零线索 Baseline，并保留默认的线索覆盖率评估。输出中的 `reused_turns` 是复用轮数，`question_turns` 包含复用轮数，`usage` 只统计新增调用。`selection_trace` 记录续跑后的触发轮次、候选、展示顺序、投票、回退及反馈。完整记录含 Host 的私有上下文，只用于评测。
+
+## 23 题配对实验
+
+在中文前 50 题的历史记录中，24 题达到触发条件。ID 20 因 Host 提前评分、缺少最终答案而排除。其余 23 题共复用 277 轮问答，发生 24 次纠偏。按题目 ID 与原 Baseline 配对，Host 评分为 0 至 5 分，满分才算成功。
+
+| 指标 | Baseline | V3.2 |
+|---|---:|---:|
+| 满分题数 | 4/23 | 5/23 |
+| 满分率 | 17.39% | 21.74% |
+| 平均得分 | 2.13 | 2.04 |
+| 平均提问轮数 | 19.61 | 19.30 |
+| 问题覆盖率 | 71.81% | 78.84% |
+| 答案覆盖率 | 46.30% | 40.00% |
+
+8 题提分、8 题持平、7 题降分。新增两道满分题，丢失一道满分题，总分从 49 降至 47。这个小样本只覆盖触发题，同时改变了思考强度和提问选择方式，无法单独归因于筛选算法。
+
+**评分异常处理** 若 Host 对问题直接打分，程序丢弃该回复，最多原样重试五次，仍失败时仅向 Host 重申一次回答格式。ID 24 原样重试成功，ID 33 需要格式提醒。两题均在 Player 正式交卷后评分。
+
+## 基线通用参数与输出
 
 参数说明：
 
@@ -59,28 +105,3 @@ Copy-Item .env.example .env
 真实记录保存在 `data/results/live/`，每题包含问答历史、最终答案、0–5 分主持人评分、有效性、提问次数、模型配置及 API 返回的 token 用量。`success` 定义为主持人打 5 分；无评分记为无效，覆盖率输出异常则用对应有效性字段标记。API 没有提供 usage 时用量记为 0，不能据此认为没有消耗。未内置服务商定价，实际成本按账单核对。
 
 同一路径会续跑已保存题目。若需重试无效题或重复实验，指定新的输出文件。每题完成后写入，运行中失败时已完成记录保留；当前未完成题再次运行会重新开始。结果包含主持人的真相上下文，属于评测日志，不应作为 Player 的输入。
-
-## V3.2 连续否定后的按需纠偏
-
-配置 Player 为 gpt35（`LATEVAL_GPT35_REASONING_EFFORT=none`），Host 为 gpt4。模型与服务地址应与原始中文零线索基线一致。两者各自使用独立的消息列表。每段连续否定首次达到五次且仍有提问预算时，仅本次生成候选的 Player 请求使用 `high`。普通 Player 对打乱后的有效候选投票。下一轮恢复原始提示词，直到出现新的连续否定段。未交卷时沿用基线的最终作答流程。
-
-将 `$baseline` 指向原始 50 题 JSON。以下命令使用固定回复检查复用流程。
-
-```powershell
-$baseline = 'data/results/live/deepseek_nothink_host_high_baseline_zh50_20261215.json'
-python -m scripts.replay_correction --baseline $baseline --exclude-id 20 --offline --output data/results/offline/v32.json
-```
-
-正式运行需要调用收费 API。使用 `--only-id` 可选择单题。
-
-```powershell
-python -m scripts.replay_correction --baseline $baseline --exclude-id 20 --output data/results/live/v32.json
-```
-
-如需从头评测，可在原始基线命令中添加 `--adaptive-correction`。此时从第一轮开始实时判断，未触发时沿用原始 Player 调用。
-
-续跑仅包含有触发点的题。程序核对汤面和消息历史，在首次触发前截断双方记录，不把后续问答和评分传入模型。记录中的 `reused_turns` 是复用轮数，`question_turns` 包含复用轮数，`usage` 仅统计新增的调用。后续触发根据新反馈重新计算。若 Host 对问题直接打分，该评分会被丢弃，同一问题最多原样重试五次。若仍然提前评分，仅给 Host 一次回答格式提醒并在轨迹标记，防止提前泄露答案。
-
-## 验证状态
-
-已完成双语及三种线索模式的离线测试、轮数上限、Player 答案隔离、断点续跑、评测分支和 API 请求格式测试。V3.2 测试覆盖连续否定触发、消息隔离与请求级思考强度切换。原始提示词与题库未改动；历史 GPU 后端保留在 `chat_api/` 中供参考，不属于本次可运行入口。
