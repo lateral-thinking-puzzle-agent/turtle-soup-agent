@@ -34,7 +34,7 @@ python -m src.game --offline --player gpt35 --host gpt4 --language Chinese --clu
 
 ### 配置真实模型
 
-首次配置时将 [.env.example](.env.example) 复制为 `.env`，填写自己的密钥。不要提交密钥或原始评测记录。`gpt35` 和 `gpt4` 是程序内的角色别名。以下是本轮实验的配置。
+首次配置时将 [.env.example](.env.example) 复制为 `.env`，填写自己的密钥。不要提交密钥。日常运行的日志保存在 Git 忽略的 `data/results/` 下。`gpt35` 和 `gpt4` 是程序内的角色别名。以下是本轮实验的配置。
 
 ```dotenv
 LATEVAL_GPT35_API_KEY=<Player 密钥>
@@ -59,12 +59,24 @@ python -m src.game --player gpt35 --host gpt4 --language Chinese --clues_mode ze
 python -m src.game --player gpt35 --host gpt4 --language Chinese --clues_mode zero --max_turns 20 --number_control 50 --adaptive-correction --output data/results/live/v32_full.json
 ```
 
+### 仓库附带的 DeepSeek 基线
+
+[下载中文 50 题 Baseline 原始记录](data/baselines/deepseek_nothink_host_high_baseline_zh50_20261215.json)。这份 2026 年 12 月 15 日的记录使用 DeepSeek V4 Flash，Player 为 `none`，Host 和覆盖率评测为 `high`。中文 ID 0–49，零初始线索，最多 20 轮。旧版 [12 月 12 日报告](docs/baseline-results-20261212.md) 使用了不同的 Host。
+
+文件保留 50 条原始记录、双方问答、评分、覆盖率及用量，包含汤底，仅用于评测和复现。ID 20 的 Host 提前给出 3 分，原程序标记为有效，但 Player 的 `final_answer` 为空。复现时保留该条记录并通过 `--exclude-id 20` 排除它。
+
+| 统计范围 | 满分题数 | 满分率 | 平均得分 |
+|---|---:|---:|---:|
+| 原始 50 题（含提前评分） | 15/50 | 30.00% | 2.84 |
+| 排除 ID 20 后 | 15/49 | 30.61% | 2.84 |
+| 其中符合纠偏触发条件的 23 题 | 4/23 | 17.39% | 2.13 |
+
 ### 从 Baseline 的首次触发点续跑
 
-已有真实基线时，将 `$baseline` 指向本地 JSON，无需重跑前面的问答。脚本只取有触发点且仍有提问预算的题，核对双方历史后截断，保留原来的轮数预算。后续触发根据新反馈重新计算。新生成的基线可能有不同的触发题目和轮次。
+以下命令使用仓库附带的基线，无需重新调用 API 生成基线。脚本只取有触发点且仍有提问预算的题，核对双方历史后截断，保留原来的轮数预算。后续触发根据新反馈重新计算。新生成的基线可能有不同的触发题目和轮次。
 
 ```powershell
-$baseline = 'data/results/live/baseline_zh50.json'
+$baseline = 'data/baselines/deepseek_nothink_host_high_baseline_zh50_20261215.json'
 # 使用真实历史和固定回复做离线检查
 python -m scripts.replay_correction --baseline $baseline --exclude-id 20 --offline --output data/results/offline/v32_replay.json
 # 真实续跑会产生费用，可追加 --only-id 单独选择一道符合条件的题
