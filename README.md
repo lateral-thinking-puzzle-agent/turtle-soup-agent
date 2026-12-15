@@ -60,6 +60,27 @@ Copy-Item .env.example .env
 
 同一路径会续跑已保存题目。若需重试无效题或重复实验，指定新的输出文件。每题完成后写入，运行中失败时已完成记录保留；当前未完成题再次运行会重新开始。结果包含主持人的真相上下文，属于评测日志，不应作为 Player 的输入。
 
+## V3.2 连续否定后的按需纠偏
+
+配置 Player 为 gpt35（`LATEVAL_GPT35_REASONING_EFFORT=none`），Host 为 gpt4。模型与服务地址应与原始中文零线索基线一致。两者各自使用独立的消息列表。每段连续否定首次达到五次且仍有提问预算时，仅本次生成候选的 Player 请求使用 `high`。普通 Player 对打乱后的有效候选投票。下一轮恢复原始提示词，直到出现新的连续否定段。未交卷时沿用基线的最终作答流程。
+
+将 `$baseline` 指向原始 50 题 JSON。以下命令使用固定回复检查复用流程。
+
+```powershell
+$baseline = 'data/results/live/deepseek_nothink_host_high_baseline_zh50_20261215.json'
+python -m scripts.replay_correction --baseline $baseline --exclude-id 20 --offline --output data/results/offline/v32.json
+```
+
+正式运行需要调用收费 API。使用 `--only-id` 可选择单题。
+
+```powershell
+python -m scripts.replay_correction --baseline $baseline --exclude-id 20 --output data/results/live/v32.json
+```
+
+如需从头评测，可在原始基线命令中添加 `--adaptive-correction`。此时从第一轮开始实时判断，未触发时沿用原始 Player 调用。
+
+续跑仅包含有触发点的题。程序核对汤面和消息历史，在首次触发前截断双方记录，不把后续问答和评分传入模型。记录中的 `reused_turns` 是复用轮数，`question_turns` 包含复用轮数，`usage` 仅统计新增的调用。后续触发根据新反馈重新计算。若 Host 对问题直接打分，该评分会被丢弃，同一问题最多原样重试五次。若仍然提前评分，仅给 Host 一次回答格式提醒并在轨迹标记，防止提前泄露答案。
+
 ## 验证状态
 
-已完成双语及三种线索模式的离线测试、轮数上限、Player 答案隔离、断点续跑、评测分支和 API 请求格式测试。真实模型 API 尚未配置，未获得真实基线指标，也未声称重现论文数值。原始提示词与题库未改动；历史 GPU 后端保留在 `chat_api/` 中供参考，不属于本次可运行入口。
+已完成双语及三种线索模式的离线测试、轮数上限、Player 答案隔离、断点续跑、评测分支和 API 请求格式测试。V3.2 测试覆盖连续否定触发、消息隔离与请求级思考强度切换。原始提示词与题库未改动；历史 GPU 后端保留在 `chat_api/` 中供参考，不属于本次可运行入口。

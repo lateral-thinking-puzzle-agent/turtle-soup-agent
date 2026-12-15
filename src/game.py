@@ -10,6 +10,7 @@ from src import question_selection as selection
 from src import question_selection_v2 as v2
 from src import question_selection_v3 as v3
 from src.player import Player
+from src import correction_v32 as v32
 from src.evaluate import Eval
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +39,10 @@ def offline_api(role, language):
         calls += 1
         chinese = language == 'Chinese'
         if role == 'player':
+            if history[0]['content'] == v32.GENERATE:
+                return json.dumps(dict(questions=['时间有关吗？', '天气有关吗？', '有人迟到吗？']))
+            if history[0]['content'] == v32.VOTE:
+                return '1'
             if history[0]['content'] == v3.PROMPT:
                 if calls > 1:
                     return json.dumps(dict(answer='意外' if chinese else 'Accident', gap=''))
@@ -73,14 +78,15 @@ def offline_api(role, language):
     return respond
 
 
-def play(item, template, args):
+def play(item, template, args, *, fork=None):
     before = dict(USAGE)
     host, player = Host(args.host), Player(args.player)
     if args.offline:
         host.host_api = offline_api('host', args.language)
         player.api_func = offline_api('player', args.language)
-    host_get = host.query_host(fill(template['prompt_host'], question=item['question'], answer=item['answer']))
-    host.mess_list[-1]['content'] = template['host_replace']
+    if fork is None:
+        host.query_host(fill(template['prompt_host'], question=item['question'], answer=item['answer']))
+        host.mess_list[-1]['content'] = template['host_replace']
     clues = item['clue'].splitlines()
     used_clues = clues if args.clues_mode == 'all' else clues[:len(clues)//2]
     player_now = fill(template['prompt_player' if args.clues_mode == 'zero' else 'prompt_player_clue'],
@@ -92,7 +98,14 @@ def play(item, template, args):
             item['question'], [] if args.clues_mode == 'zero' else used_clues,
             args.language, args.num_candidates, **options)
     score, question_turns, invalid, final_answer = None, 0, False, ''
-    for _ in range(args.max_turns):
+    if fork is not None:
+        question_turns = fork['completed']
+        host.mess_list = fork['host'][:]
+        player.mess_list = fork['player'][:]
+        player_now = host.mess_list[-1]['content']
+    if fork is not None or getattr(args, 'adaptive_correction', False):
+        player.selector = v32.Correction(item['question'], args.max_turns)
+    for _ in range(question_turns, args.max_turns):
         player_get = player.query_player(player_now)
         if player_get in ('{INVALID}', '{REPEAT}'):
             invalid = player_get == '{INVALID}'
@@ -100,6 +113,23 @@ def play(item, template, args):
         is_answer = bool(re.search(r'(?:Answer|答案)\s*[:：]', player_get, re.I))
         question_turns += int(not is_answer)
         host_get = host.query_host(player_get)
+        if isinstance(player.selector, v32.Correction) and not is_answer and parse_score(host_get) is not None:
+            # Do not expose a premature score or explanation to the player.
+            for retry in range(1, 6):
+                player.selector.trace[-1]['premature_score_retries'] = retry
+                del host.mess_list[-2:]
+                host_get = host.query_host(player_get)
+                if parse_score(host_get) is None:
+                    break
+            else:
+                # Only this retry sees the formatting reminder, never the player.
+                player.selector.trace[-1]['host_format_reminder'] = True
+                reminder = '\n本轮是是否问题，请按规则1只返回回答编号和是、不是或与此无关，尚未提交答案。'
+                host_get = host.host_api(host.mess_list[:-2] + [
+                    dict(role='user', content=player_get + reminder)], temperature=0.3, top_p=0.7)
+                if not re.fullmatch(r'回答\s*\d+\s*[:：]\s*(是|不是|与此无关)', host_get.strip('` \n。')):
+                    raise RuntimeError('Host did not provide a valid reply')
+                host.mess_list[-1]['content'] = host_get
         if player.selector:
             player.selector.trace[-1]['host_response'] = host_get
         score = parse_score(host_get)
@@ -119,6 +149,8 @@ def play(item, template, args):
             host_get = host.query_host(final_answer)
             score = parse_score(host_get)
     result = dict(item)
+    if fork is not None:
+        result['reused_turns'] = fork['completed']
     if player.selector:
         result['selection_trace'] = player.selector.trace
     result.update(valid=not invalid and score is not None, score=score,
@@ -149,17 +181,30 @@ def main(argv=None):
     parser.add_argument('--offline', action='store_true', help='仅验证流程，不调用模型')
     parser.add_argument('--skip-eval', action='store_true', help='跳过额外的线索覆盖率评测调用')
     parser.add_argument('--output', type=Path)
-    parser.add_argument('--enable-selection', action='store_true')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--enable-selection', action='store_true')
+    modes.add_argument('--adaptive-correction', action='store_true', help='V3.2 five-no trigger')
     parser.add_argument('--num-candidates', type=positive, default=None)
     parser.add_argument('--selection-version', type=int, choices=[1, 2, 3], default=1)
     args = parser.parse_args(argv)
+    if args.adaptive_correction:
+        if (args.language, args.player, args.clues_mode) != ('Chinese', 'gpt35', 'zero'):
+            parser.error('V3.2 requires Chinese, gpt35 Player and zero clues')
+        if args.num_candidates not in (None, 3):
+            parser.error('V3.2 uses three candidates')
+        args.num_candidates = 3
     if args.num_candidates is None:
         args.num_candidates = 3 if args.selection_version == 3 else 4
     if args.enable_selection and args.selection_version == 3 and args.num_candidates != 3:
         parser.error('V3 uses one candidate per role (--num-candidates 3)')
     load_env()
     config = {key: getattr(args, key) for key in ('player', 'host', 'language', 'max_turns', 'clues_mode', 'offline', 'skip_eval')}
-    if args.enable_selection and args.selection_version == 3:
+    if args.adaptive_correction:
+        if not args.offline and os.environ.get('LATEVAL_GPT35_REASONING_EFFORT') != 'none':
+            parser.error('V3.2 requires LATEVAL_GPT35_REASONING_EFFORT=none')
+        config.update(selection_version='3.2', trigger_negatives=5, correction_effort='high',
+                      num_candidates=args.num_candidates)
+    elif args.enable_selection and args.selection_version == 3:
         config.update(selection_version=v3.VERSION, num_candidates=args.num_candidates,
                       phase_preferences=v3.PREFERENCES, prompt_version=v3.PROMPT_VERSION)
     elif args.enable_selection and args.selection_version == 2:
@@ -181,6 +226,8 @@ def main(argv=None):
     if args.enable_selection and args.selection_version in (2, 3):
         version = v3.PROMPT_VERSION if args.selection_version == 3 else args.selection_version
         suffix = f'_selection_v{version}_k{args.num_candidates}'
+    if args.adaptive_correction:
+        suffix = '_adaptive_v32'
     output = args.output or ROOT / 'data/results' / ('offline' if args.offline else 'live') / f'{args.language}_{args.player}_{args.host}_{args.clues_mode}{suffix}.json'
     output.parent.mkdir(parents=True, exist_ok=True)
     results = load_file(output) if output.exists() else []

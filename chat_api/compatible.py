@@ -21,7 +21,7 @@ def load_env():
                 os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
 
 
-def messages(history, temperature=0.9, top_p=0.95, alias="gpt35"):
+def messages(history, temperature=0.9, top_p=0.95, alias="gpt35", *, reasoning_effort=None):
     load_env()
     prefix = f"LATEVAL_{alias.upper()}_"
     key = os.environ.get(prefix + "API_KEY") or os.environ.get("OPENAI_API_KEY")
@@ -31,7 +31,7 @@ def messages(history, temperature=0.9, top_p=0.95, alias="gpt35"):
     base = (os.environ.get(prefix + "BASE_URL") or os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")).rstrip("/")
     payload = {"model": model, "messages": history,
                "temperature": temperature, "top_p": top_p}
-    reasoning_effort = os.environ.get(prefix + "REASONING_EFFORT")
+    reasoning_effort = reasoning_effort or os.environ.get(prefix + "REASONING_EFFORT")
     if reasoning_effort:
         payload["reasoning_effort"] = reasoning_effort
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
