@@ -34,6 +34,8 @@ def main(argv=None):
     cli.add_argument("--offline", action="store_true")
     cli.add_argument("--memory-only", action="store_true",
                      help="Resume with streak-triggered memory instead of candidate voting")
+    cli.add_argument("--allow-provider-change", action="store_true",
+                     help="Allow different API endpoints and record both providers")
     args = cli.parse_args(argv)
     args.memory_mode = "on_streak" if args.memory_only else "none"
     load_env()
@@ -46,10 +48,17 @@ def main(argv=None):
             cli.error(f"Incompatible baseline {field}")
     if config["offline"] or "selection_version" in config:
         cli.error("Expected a live baseline")
+    overrides = {}
     if not args.offline:
         for role, alias in [("player", "GPT35"), ("host", "GPT4")]:
             for key in ("model", "base_url", "reasoning_effort"):
                 if config[f"{role}_{key}"] != os.getenv(f"LATEVAL_{alias}_{key.upper()}"):
+                    if key == "base_url" and args.allow_provider_change:
+                        url = os.getenv(f"LATEVAL_{alias}_BASE_URL", "")
+                        if url.startswith("https://"):
+                            overrides[f"{role}_base_url"] = url
+                            overrides[f"baseline_{role}_base_url"] = config[f"{role}_base_url"]
+                            continue
                     cli.error(f"Baseline mismatch: {role} {key}")
         if config["player_reasoning_effort"] != "none":
             cli.error("Normal Player must run with reasoning disabled")
@@ -61,6 +70,7 @@ def main(argv=None):
         from src.memory_working_mechanism import MEMORY_VERSION
         run_config = dict(config, offline=args.offline, memory_mode=args.memory_mode,
                           memory_version=MEMORY_VERSION, baseline_sha256=run_config["baseline_sha256"])
+    run_config.update(overrides)
     template = load_file(ROOT / "data/prompt_template/Chinese.json")
     puzzles = {p["id"]: p for p in load_file(ROOT / "data/chinese.json")}
     forks = {}
