@@ -1,9 +1,0 @@
-[
-    [
-        {
-            "role": "system",
-            "content": "You are a helpful assistant."
-        },
-        {"role": "user", "content": "The content between the three backticks below is an incomplete story:\nIncomplete story:\n```Xiao Ming got up from bed in the morning to wash and dress, and soon took off his clothes and lay back. Why?```\nYour task is to be a guesser. For the incomplete story above, you need to guess the complete story (i.e., answer the corresponding questions). At the same time, you will face a host who you can ask questions to, but you will only receive \"yes,\" \"no,\" or \"irrelevant\" answers, so you can only proceed yes/no question. If you want to ask a question, you must follow the following format:\n```\nQuestion{number}:{question}\n```\nWhen you think you have guessed the answer for sure, you no longer need to ask questions, and you must reply in the following format:\n```\nAnswer:{guessed content}\n```\nNote: You can only choose to ask a question or choose to answer in each round."}
-    ]
-]

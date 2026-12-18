@@ -1,65 +1,79 @@
-# 海龟汤推理 Agent：LatEval 基线复现
+# 海龟汤推理Agent：baseline与结构化记忆
 
-参考 [THUKElab/LatEval](https://github.com/THUKElab/LatEval)，已复制原始代码、双语数据与提示词，并修复 API 和评测流程的运行问题。来源版本与修改边界见 [docs/UPSTREAM.md](docs/UPSTREAM.md)。本次实现原始基线；结构化记忆和候选问题优化留待后续实现。
+本目录仅保留50题实际使用的两种模式：`none`（baseline）和`mechanism_working`（结构化记忆）。旧实验、其他记忆版本及未采用的小修原型已移除。
 
-## 环境
+50题历史对照：平均评分 **2.84→2.66**，平均提问 **17.80→17.78**，13升、20平、17降。当前未达到整体优化目标，默认仍为baseline。
 
-Python 3.10+，默认 API 基线与测试仅依赖标准库。已在当前目录创建 `.venv`，无需安装 GPU 依赖。
+## 文档
 
-重建环境（需要本机可用的 Python）：
+- [结构化记忆测试结果](docs/结构化记忆测试结果.md)：汇总、敏感性统计、调用开销及50题逐题结果，仅列结果。
+- [结构化记忆方案](docs/结构化记忆方案.md)：四类记忆、动态更新、模型配置、信息隔离及效果一般的原因分析。
 
-```powershell
-python -m venv .venv
-```
+## 直接数据位置
 
-## 先验证流程（不需要密钥）
+| 内容 | 位置 |
+| --- | --- |
+| baseline原始50题记录 | [baseline JSON](data/baselines/coworker_deepseek_nothink_host_high_zh50_20261215.json) |
+| 记忆组逐题完整问答、记忆及API记录 | [working目录](data/results/live/working_mechanism_full50_r1/working/)（`id_0.json`至`id_49.json`） |
+| 逐题对比表 | [comparison50.csv](data/results/live/working_mechanism_full50_r1/comparison50.csv) |
+| 汇总与全部配对 | [summary.json](data/results/live/working_mechanism_full50_r1/summary.json)、[pairs.json](data/results/live/working_mechanism_full50_r1/pairs.json) |
+| 审计、敏感性及用量统计 | [offline_audit.json](data/results/live/working_mechanism_full50_r1/offline_audit.json) |
+| 冻结方案与费用记录 | [manifest.json](data/results/live/working_mechanism_full50_r1/manifest.json)、[budget.json](data/results/live/working_mechanism_full50_r1/budget.json) |
+| 原始冻结交接包及校验 | [structured_memory_full50.zip](data/results/live/working_mechanism_full50_r1/handoff/structured_memory_full50.zip)、[package_manifest.json](data/results/live/working_mechanism_full50_r1/handoff/package_manifest.json) |
 
-```powershell
-.\.venv\Scripts\python.exe -m src.game --offline --language Chinese --number_control 2 --max_turns 2
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
+原始冻结包用于复核历史源码、10题复用来源、额外4次重复和调用日志。工作目录已清理冗余的展开副本，包及原始评分没有改动。本次50题正式结果随分支保存；其他临时测试输出仍被Git忽略。
 
-离线模式使用固定回复，验证交互、保存和评分解析，不代表真实模型效果，结果中的 `success` 为 `null`。离线记录保存到 `data/results/offline/`。
+## 环境与API配置
 
-## 运行真实模型
-
-```powershell
-Copy-Item .env.example .env
-```
-
-编辑 `.env`，填写 `OPENAI_API_KEY`、`OPENAI_MODEL` 和服务商的 `OPENAI_BASE_URL`（一般以 `/v1` 结尾）。程序调用 `{OPENAI_BASE_URL}/chat/completions`，需要服务支持 `messages`、`temperature`、`top_p` 参数；Azure 原生专用接口不在此适配范围内。
+Python 3.10+，仅使用标准库，无GPU依赖。
 
 ```powershell
-# 先用一道题验证真实接口；zero 模式默认还会调用模型评估线索覆盖率
-.\.venv\Scripts\python.exe -m src.game --player gpt35 --host gpt35 --language Chinese --max_turns 20 --number_control 1 --clues_mode zero
-
-# 50 道题的基线实验（产生 API 费用）
-.\.venv\Scripts\python.exe -m src.game --player gpt35 --host gpt35 --language Chinese --max_turns 20 --number_control 50 --clues_mode zero
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-`gpt35` 和 `gpt4` 是兼容上游的别名，实际模型由 `.env` 的 `OPENAI_MODEL` 决定。可用 `LATEVAL_GPT35_MODEL`、`LATEVAL_GPT4_MODEL` 分别覆盖；程序不会把别名当作服务商真实模型名。
+编辑`.env`并填写自己的DeepSeek密钥，不要覆盖已有有效配置，也不要提交密钥。Player和Host均使用官方`deepseek-v4-flash`请求名：Player关闭思考，Host开启high思考，记忆整理器使用独立high调用。`gpt35`与`gpt4`是代码别名。
 
-两家服务可分别配置 `LATEVAL_GPT35_API_KEY/BASE_URL/MODEL` 和 `LATEVAL_GPT4_API_KEY/BASE_URL/MODEL`。例如用 `--player gpt35 --host gpt4`，即可让 Player 使用 DeepSeek 官方服务、Host 使用另一家兼容接口。各别名的密钥与地址优先于公共 `OPENAI_*` 配置。运行 `powershell -STA -File scripts/enter-keys.ps1` 可用本机密码框输入密钥。设置环境变量 `LATEVAL_TRACE=1` 可查看各次调用请求及返回的模型名，不显示密钥。
+## 基础运行
 
-汇总已保存的真实记录：
+离线检查流程，不调用API，也不代表真实推理效果：
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/summarize_baseline.py data/results/live/你的结果文件.json
+python -m src.game --offline --memory-mode mechanism_working --number_control 1 --max_turns 2 --skip-eval --output data/results/offline_smoke.json
+python -m unittest discover -s tests -v
 ```
 
-参数说明：
+只读查看已完成50题的结果，不调用API：
 
-- `--language Chinese|English`：双语数据，支持小写输入。
-- `--clues_mode zero|half|all`：不给线索、给前一半线索、给全部线索。
-- `--max_turns 20`：最多交互轮数，达到上限后额外强制提交答案，保持上游流程。
-- `--number_control 50`：本次题集前 N 道，已完成题目自动跳过。
-- `--skip-eval`：跳过额外的线索覆盖率评测，仍保留主持人评分。
-- `--output 路径`：指定独立实验结果文件。配置不同会拒绝混写，请换路径。
+```powershell
+python scripts/run_working_full50.py --report-only
+```
 
-真实记录保存在 `data/results/live/`，每题包含问答历史、最终答案、0–5 分主持人评分、有效性、提问次数、模型配置及 API 返回的 token 用量。`success` 定义为主持人打 5 分；无评分记为无效，覆盖率输出异常则用对应有效性字段标记。API 没有提供 usage 时用量记为 0，不能据此认为没有消耗。未内置服务商定价，实际成本按账单核对。
+离线核对原始记录并重新生成`docs/结构化记忆测试结果.md`，不调用API：
 
-同一路径会续跑已保存题目。若需重试无效题或重复实验，指定新的输出文件。每题完成后写入，运行中失败时已完成记录保留；当前未完成题再次运行会重新开始。结果包含主持人的真相上下文，属于评测日志，不应作为 Player 的输入。
+```powershell
+python scripts/report_working_full50.py
+```
 
-## 验证状态
+单题实际运行会产生API费用；以下分别运行记忆组和baseline，均最多20问：
 
-已完成双语及三种线索模式的离线测试、轮数上限、Player 答案隔离、断点续跑、评测分支和 API 请求格式测试。真实模型 API 尚未配置，未获得真实基线指标，也未声称重现论文数值。原始提示词与题库未改动；历史 GPU 后端保留在 `chat_api/` 中供参考，不属于本次可运行入口。
+```powershell
+python -m src.game --player gpt35 --host gpt4 --memory-mode mechanism_working --puzzle-ids 0 --max_turns 20 --skip-eval --output data/results/memory_new_id0.json
+python -m src.game --player gpt35 --host gpt4 --memory-mode none --puzzle-ids 0 --max_turns 20 --skip-eval --output data/results/baseline_new_id0.json
+```
+
+需要重新运行整组50题时，必须指定新目录，不能覆盖已交付结果。以下复用baseline，只重新运行记忆组，费用守卫逐次检查预付余额，费用上限1元可能不足以完成全部题目：
+
+```powershell
+python scripts/run_working_full50.py --output-dir data/results/live/working_memory_new50 --budget-cny 1
+```
+
+## 代码位置
+
+- `src/game.py`：baseline/记忆组运行入口与评分。
+- `src/memory_working_mechanism.py`：50题使用的结构化工作记忆。
+- `src/public_evidence.py`、`src/memory_base.py`：公开证据账本和公共记录接口。
+- `src/player.py`、`src/host.py`：完整对话、消息副本注入与Host反馈。
+- `chat_api/`：API兼容层及余额守卫。
+- `scripts/`：50题运行、结果复核及检查点辅助。
+
+源自[THUKElab/LatEval](https://github.com/THUKElab/LatEval)，原始来源提交`1d36f364181f81a1f23e428d9ccd087a32f1b21b`，保留中文数据与主游戏提示词；该上游提交未附LICENSE文件。baseline来自同伴提交`7a7163720972318a3098533aecc0fa7135af0fd5`。当前对照是历史结果比较，不能直接解释为同一时点、同一模型权重下的纯记忆因果增益。

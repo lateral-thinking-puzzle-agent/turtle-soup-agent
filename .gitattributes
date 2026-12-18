@@ -1,0 +1,5 @@
+# Preserve the byte hashes of the baseline, raw results and frozen evidence.
+data/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Keep the original exported CSV line endings and its recorded hash.
+data/results/live/working_mechanism_full50_r1/comparison50.csv -whitespace
+*.zip binary
