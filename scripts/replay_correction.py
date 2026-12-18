@@ -32,7 +32,10 @@ def main(argv=None):
     cli.add_argument("--exclude-id", type=int, action="append", default=[])
     cli.add_argument("--only-id", type=int)
     cli.add_argument("--offline", action="store_true")
+    cli.add_argument("--memory-only", action="store_true",
+                     help="Resume with streak-triggered memory instead of candidate voting")
     args = cli.parse_args(argv)
+    args.memory_mode = "on_streak" if args.memory_only else "none"
     load_env()
     args.player, args.host, args.language = "gpt35", "gpt4", "Chinese"
     args.clues_mode, args.skip_eval = "zero", False
@@ -54,6 +57,10 @@ def main(argv=None):
     run_config = dict(config, offline=args.offline, selection_version="3.2", trigger_negatives=5,
                       correction_effort="high", num_candidates=3,
                       baseline_sha256=hashlib.sha256(args.baseline.read_bytes()).hexdigest())
+    if args.memory_only:
+        from src.memory_working_mechanism import MEMORY_VERSION
+        run_config = dict(config, offline=args.offline, memory_mode=args.memory_mode,
+                          memory_version=MEMORY_VERSION, baseline_sha256=run_config["baseline_sha256"])
     template = load_file(ROOT / "data/prompt_template/Chinese.json")
     puzzles = {p["id"]: p for p in load_file(ROOT / "data/chinese.json")}
     forks = {}

@@ -221,4 +221,7 @@ __marimo__/
 
 # Local reference checkout and generated evaluation records
 /upstream/
-/data/results/
+/data/results/*
+!/data/results/live/
+/data/results/live/*
+!/data/results/live/working_mechanism_full50_r1/

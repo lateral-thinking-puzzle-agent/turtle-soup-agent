@@ -46,6 +46,8 @@ class BaselineTests(unittest.TestCase):
             self.assertEqual(path.read_bytes(), original)
             with self.assertRaises(ValueError):
                 main(args + ['--clues_mode', 'all'])
+            with self.assertRaises(ValueError):
+                main(args + ['--memory-mode', 'mechanism_working'])
 
     def test_evaluation_api_and_formats(self):
         records = [{'role': 'user', 'content': '问题1：这是意外吗？'},

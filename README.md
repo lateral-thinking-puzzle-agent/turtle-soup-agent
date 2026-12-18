@@ -117,3 +117,24 @@ python -m scripts.summarize_selection data/results/live/v32_replay.json
 真实记录保存在 `data/results/live/`，每题包含问答历史、最终答案、0–5 分主持人评分、有效性、提问次数、模型配置及 API 返回的 token 用量。`success` 定义为主持人打 5 分；无评分记为无效，覆盖率输出异常则用对应有效性字段标记。API 没有提供 usage 时用量记为 0，不能据此认为没有消耗。未内置服务商定价，实际成本按账单核对。
 
 同一路径会续跑已保存题目。若需重试无效题或重复实验，指定新的输出文件。每题完成后写入，运行中失败时已完成记录保留；当前未完成题再次运行会重新开始。结果包含主持人的真相上下文，属于评测日志，不应作为 Player 的输入。
+
+## 合并实验与按需记忆
+
+[结构化记忆原实验](docs/structured-memory.md)保留了独立的 50 题结果。两个分支的基线 JSON 解析后相同。排除未交卷的 ID 20，按原始基线是否在预算内触发五连否分组，直接汇总两组历史 Host 原始分数。
+
+| 基线分组 | 题数 | 基线总分 | 原结构化记忆总分 | 升 / 平 / 降 |
+| --- | ---: | ---: | ---: | ---: |
+| 触发 | 23 | 49 | 56 | 8 / 10 / 5 |
+| 未触发 | 26 | 90 | 76 | 5 / 10 / 11 |
+
+这是事后分组。记忆组的对话可能在触发前就已变化，不能据此推算新策略的分数。原实验报告对相同答案共享评分，这里的原始分数未做该修正。
+
+新模式 `--memory-mode on_streak` 在首次连续五次否定且还有提问机会时整理公开问答，此后每隔五问更新，最多三次。未触发时不调用记忆模型。可叠加 `--adaptive-correction`，此时生成和投票会单独收到公开记忆，触发判定仍只读原始回答。原模式 `--memory-mode mechanism_working` 保留第 6、11、16 问更新和仅 Host 评分。记忆模式仅支持中文零线索，最多 20 问，默认关闭。
+
+```powershell
+$baseline = 'data/baselines/deepseek_nothink_host_high_baseline_zh50_20261215.json'
+python -m scripts.replay_correction --baseline $baseline --exclude-id 20 --memory-only --offline --output data/results/offline/memory.json
+python -m src.game --offline --memory-mode on_streak --adaptive-correction --number_control 2
+```
+
+第一条回放命令仅在触发后启用记忆，不进行候选投票。离线使用占位回复，不生成真实记忆或有效分数。在线复测需配置模型、去掉 `--offline` 并更换输出路径，会产生 API 费用。应先在相同前缀下比较普通续跑、单独记忆和候选纠偏，记录评分、满分率和 token 开销。

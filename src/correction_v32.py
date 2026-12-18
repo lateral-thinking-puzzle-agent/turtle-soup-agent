@@ -47,16 +47,18 @@ class Correction:
         self.max_turns = max_turns
         self.trace = []
 
-    def select(self, api, messages):
+    def select(self, api, messages, *, memo=None, player_history=None):
         history = messages[2:]
         replies = [m["content"] for m in history if m["role"] == "user"]
         turn = len(replies) + 1
         entry = dict(turn=turn, triggered=triggered(replies), action="baseline", fallback=False)
         self.trace.append(entry)
         if not entry["triggered"]:
-            return api(messages)
+            return api(player_history if player_history is not None else messages)
 
         context = dict(story=self.story, history=history, remaining=self.max_turns - len(replies))
+        if memo:
+            context["public_memory_note"] = memo
         raw = api(prompt(GENERATE, context), reasoning_effort="high")
         if raw in ("{INVALID}", "{REPEAT}"):
             return raw
@@ -80,7 +82,7 @@ class Correction:
                 valid.append(candidate)
         if not valid:
             entry.update(fallback=True, reason="no_valid_question")
-            return api(messages)
+            return api(player_history if player_history is not None else messages)
 
         chosen = valid[0]
         if len(valid) > 1:
