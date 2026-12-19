@@ -20,7 +20,10 @@ def prefix(row, item, template, n):
             or player[1]["content"] != fill(template["prompt_player"], question=item["question"])):
         raise ValueError("Puzzle or prompt mismatch")
     for i in range(2*n):
-        if host[i+3]["content"] != row["player_records"][i+2]["content"]:
+        expected = host[i+3]["content"]
+        if i == 2 * row["config"]["max_turns"] - 1:
+            expected = fill(template["prompt_tail_player"], Get=expected)
+        if expected != row["player_records"][i+2]["content"]:
             raise ValueError("Host and Player prefixes disagree")
     return dict(host=host, player=player, completed=n)
 
@@ -32,7 +35,9 @@ def main(argv=None):
     cli.add_argument("--exclude-id", type=int, action="append", default=[])
     cli.add_argument("--only-id", type=int)
     cli.add_argument("--offline", action="store_true")
-    cli.add_argument("--memory-only", action="store_true",
+    modes = cli.add_mutually_exclusive_group()
+    modes.add_argument("--control", action="store_true", help="Resume with unmodified player")
+    modes.add_argument("--memory-only", action="store_true",
                      help="Resume with streak-triggered memory instead of candidate voting")
     cli.add_argument("--allow-provider-change", action="store_true",
                      help="Allow different API endpoints and record both providers")
@@ -67,9 +72,12 @@ def main(argv=None):
                       correction_effort="high", num_candidates=3,
                       baseline_sha256=hashlib.sha256(args.baseline.read_bytes()).hexdigest())
     if args.memory_only:
-        from src.memory_working_mechanism import MEMORY_VERSION
+        from src.memory_working_mechanism import STREAK_VERSION
         run_config = dict(config, offline=args.offline, memory_mode=args.memory_mode,
-                          memory_version=MEMORY_VERSION, baseline_sha256=run_config["baseline_sha256"])
+                          memory_version=STREAK_VERSION, baseline_sha256=run_config["baseline_sha256"])
+    if args.control:
+        run_config = dict(config, offline=args.offline, memory_mode="none", replay_control=True,
+                          baseline_sha256=run_config["baseline_sha256"])
     run_config.update(overrides)
     template = load_file(ROOT / "data/prompt_template/Chinese.json")
     puzzles = {p["id"]: p for p in load_file(ROOT / "data/chinese.json")}

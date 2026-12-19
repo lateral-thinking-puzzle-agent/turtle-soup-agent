@@ -138,3 +138,12 @@ python -m src.game --offline --memory-mode on_streak --adaptive-correction --num
 ```
 
 第一条回放命令仅在触发后启用记忆，不进行候选投票。离线使用占位回复，不生成真实记忆或有效分数。在线复测需配置模型、去掉 `--offline` 并更换输出路径，会产生 API 费用。应先在相同前缀下比较普通续跑、单独记忆和候选纠偏，记录评分、满分率和 token 开销。
+
+## 同一接口下的配对实验
+
+- `python -m scripts.replay_correction --control` 使用原玩家从首次五连否后继续，配合前述基线、排除 ID 和输出参数使用。对照和记忆实验按题分别指定 `--only-id N` 和 `--output 目录/id_N.json`。
+- `python -m src.game --review-final` 仅在预算用尽前曾出现五连否、最终仍用完提问预算时，用高推理强度生成一次答案。可与 `--memory-mode on_streak` 合用。提前交卷不变。
+- `python -m scripts.replay_final 对照或记忆目录/id_N.json 复核目录/id_N.json` 复用完整问答，仅重新交卷和评分，跳过额外覆盖率评测。提前交卷的题目不生成新文件，汇总时直接沿用原记录。
+- `python -m scripts.compare_replays 基线文件 对照目录 记忆目录 对照复核目录 记忆复核目录 输出.csv` 核对历史前缀、模型、原始文件摘要和复核前后的问答一致性。
+
+在线命令会消耗 API 额度。评测结果及使用限制见[同接口配对报告](docs/paired-autodl-r1.md)。

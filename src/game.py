@@ -14,6 +14,17 @@ from src.player import Player
 from src import correction_v32 as v32
 from src.evaluate import Eval
 
+FINAL_REVIEW = """交卷前独立复核。把猜测和主持人确认的事实分开，逐项检查题面中反常的细节。
+对复合问题的否定只排除整个命题，无关不代表否定。不要沿用已被否定的前提。
+在心中比较两种不同的解释，选择能同时说明关键细节、额外假设最少的一种。
+明确写出关键原因、发生的过程及结果，避免堆列可能性。只输出一条“答案：...”及故事内容。"""
+
+
+def needs_review(history):
+    replies = [m['content'] for m in history[4::2]]
+    return any(v32.triggered(replies[:i]) for i in range(5, len(replies)))
+
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -83,7 +94,7 @@ def offline_api(role, language):
                          predictions=['no', 'no'], relevance=0.5),
                     dict(question='这是意外吗？' if chinese else 'Was it an accident?',
                          predictions=['yes', 'no'], relevance=1)]))
-            if calls == 1:
+            if calls == 1 and kwargs.get('request_purpose') != 'final_review':
                 return '问题1：这与意外事故有关吗？' if chinese else 'Question 1: Was it an accident?'
             return '答案：这是一起意外。' if chinese else 'Answer: It was an accident.'
         if len(history) == 2:
@@ -147,7 +158,9 @@ def play(item, template, args, *, fork=None):
             for i in range(question_turns):
                 memory.observe(player.mess_list[2 + 2*i]['content'], host.mess_list[4 + 2*i]['content'])
         player_now = host_get = host.mess_list[-1]['content']
-    if (fork is not None and mode == 'none') or getattr(args, 'adaptive_correction', False):
+    if ((fork is not None and mode == 'none' and not getattr(args, 'control', False)
+         and not getattr(args, 'review_final', False))
+            or getattr(args, 'adaptive_correction', False)):
         player.selector = v32.Correction(item['question'], args.max_turns)
     for _ in range(question_turns, args.max_turns):
         player_get = player.query_player(player_now, memory.render() if memory else None)
@@ -191,11 +204,17 @@ def play(item, template, args, *, fork=None):
         if memory:
             memory.observe(player_get, host_get)
         player_now = host_get
+    reviewed = False
     if score is None and not invalid and not final_answer:
         tail = fill(template['prompt_tail_player'], Get=host_get)
         if isinstance(player.selector, v2.QuestionSelector):
             tail += '\n' + player.selector.final_instruction()
-        final_answer = player.query_player(tail, memory.render() if memory else None, force_answer=True)
+        reviewed = (getattr(args, 'review_final', False) and question_turns == args.max_turns
+                    and needs_review(host.mess_list))
+        if reviewed:
+            tail += '\n' + FINAL_REVIEW
+        final_answer = player.query_player(tail, memory.render() if memory else None,
+                                           force_answer=True, review=reviewed)
         if final_answer in ('{INVALID}', '{REPEAT}'):
             invalid = True
         else:
@@ -205,6 +224,8 @@ def play(item, template, args, *, fork=None):
             host_get = host.query_host(final_answer)
             score = parse_score(host_get)
     result = dict(item)
+    if getattr(args, "review_final", False):
+        result["reviewed"] = reviewed
     if fork is not None:
         result['reused_turns'] = fork['completed']
     if player.selector:
@@ -219,7 +240,7 @@ def play(item, template, args, *, fork=None):
                   usage={key: USAGE[key] - before[key] for key in USAGE})
     if memory:
         result.update(memory_state=memory.to_dict(), memory_trace=memory.trace, memory_sources=memory.sources,
-                      memory_version=MEMORY_VERSION, memory_usage=memory.usage,
+                      memory_version=memory.version, memory_usage=memory.usage,
                       memory_answer_checks=memory.answer_checks,
                       memory_answer_valid=(all(c['error'] is None for c in memory.answer_checks) if memory.answer_checks else None),
                       memory_valid=all(row['status'] == 'updated' for row in memory.trace),
@@ -251,11 +272,14 @@ def main(argv=None):
     parser.add_argument('--puzzle-ids', type=int, nargs='+')
     parser.add_argument('--output', type=Path)
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--review-final', action='store_true', help='High effort at the budget limit after a five-no streak')
     modes.add_argument('--enable-selection', action='store_true')
     modes.add_argument('--adaptive-correction', action='store_true', help='V3.2 five-no trigger')
     parser.add_argument('--num-candidates', type=positive, default=None)
     parser.add_argument('--selection-version', type=int, choices=[1, 2, 3], default=1)
     args = parser.parse_args(argv)
+    if args.review_final and (args.language != 'Chinese' or args.clues_mode != 'zero' or args.memory_mode == 'mechanism_working'):
+        parser.error('Final review requires Chinese zero clues with optional on_streak memory')
     if args.memory_mode != 'none':
         if args.language != 'Chinese' or args.clues_mode != 'zero' or args.enable_selection or args.max_turns > 20:
             parser.error('Working memory requires Chinese zero clues, at most 20 turns and no ranked selection')
@@ -307,7 +331,10 @@ def main(argv=None):
         suffix = '_adaptive_v32'
     if args.memory_mode != 'none':
         suffix += '_' + args.memory_mode
-        config.update(memory_mode=args.memory_mode, memory_version=MEMORY_VERSION)
+        config.update(memory_mode=args.memory_mode, memory_version=TriggeredMemory.version if args.memory_mode == 'on_streak' else MEMORY_VERSION)
+    if args.review_final:
+        suffix += '_review_final'
+        config.update(review_final='v1', final_effort='high')
     output = args.output or ROOT / 'data/results' / ('offline' if args.offline else 'live') / f'{args.language}_{args.player}_{args.host}_{args.clues_mode}{suffix}.json'
     output.parent.mkdir(parents=True, exist_ok=True)
     results = load_file(output) if output.exists() else []

@@ -9,6 +9,7 @@ import json
 
 from src.memory_base import MemoryBase
 
+STREAK_VERSION = 'streak-memory-v2'
 MEMORY_VERSION = 'working-contrastive-memory-v1'
 WORKING_PROMPT = '''你是海龟汤玩家的公开工作记忆整理器，只维护未验证机制假设和关键未解联系。
 你看不到汤底、未来问答或评分，不生成候选问题、不排序问题、不输出最终答案。
@@ -24,6 +25,10 @@ WORKING_PROMPT = '''你是海龟汤玩家的公开工作记忆整理器，只维
 
 
 class WorkingMechanismMemory(MemoryBase):
+    contrast_limit = 180
+    evidence_limit = 4
+    version = MEMORY_VERSION
+
     def __init__(self, api_func, story, clues=(), language='Chinese', *, memo_chars=2400):
         super().__init__(api_func, story, clues, language)
         self.update_turns = (6, 11, 16)
@@ -36,7 +41,7 @@ class WorkingMechanismMemory(MemoryBase):
         self.writer_events = []
 
     def to_dict(self):
-        return {**super().to_dict(), 'version': MEMORY_VERSION,
+        return {**super().to_dict(), 'version': self.version,
                 'update_turns': list(self.update_turns), 'writer_max_tokens': self.writer_max_tokens,
                 'semantic_as_of_turn': self.semantic_turn, 'active_snapshot_valid': self.active_valid,
                 'read_policy': 'during_question_budget_only', 'answer_rewrite_enabled': False,
@@ -45,7 +50,7 @@ class WorkingMechanismMemory(MemoryBase):
     def _validate(self, data):
         if not isinstance(data, dict) or set(data) != {'contrast', 'hypotheses', 'open_questions'}:
             raise ValueError('Only tentative hypotheses/gaps writable')
-        if not isinstance(data['contrast'], str) or len(data['contrast']) > 180:
+        if not isinstance(data['contrast'], str) or len(data['contrast']) > self.contrast_limit:
             raise ValueError('Bounded contrast required')
         known = {s['id'] for s in self.sources}
         for category, limit in (('hypotheses', 220), ('open_questions', 180)):
@@ -55,7 +60,7 @@ class WorkingMechanismMemory(MemoryBase):
             for item in values:
                 if (not isinstance(item, dict) or set(item) != {'text', 'evidence'} or
                         not isinstance(item['text'], str) or not 0 < len(item['text'].strip()) <= limit or
-                        not isinstance(item['evidence'], list) or not 1 <= len(item['evidence']) <= 4 or
+                        not isinstance(item['evidence'], list) or not 1 <= len(item['evidence']) <= self.evidence_limit or
                         any(not isinstance(r, str) or r not in known for r in item['evidence'])):
                     raise ValueError('Working notes require bounded text and existing public evidence')
         return copy.deepcopy(data)
@@ -119,6 +124,12 @@ class WorkingMechanismMemory(MemoryBase):
 
 class TriggeredMemory(WorkingMechanismMemory):
     """Schedule up to three updates starting at the first five-no streak."""
+
+    # Small formatting overruns are safe under the unchanged total memo cap.
+    # Every reference must still exist in the public ledger.
+    contrast_limit = 200
+    evidence_limit = 5
+    version = STREAK_VERSION
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

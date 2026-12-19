@@ -13,7 +13,7 @@ class Player:
     def add_output(self, output):
         self.mess_list.append({'role': 'assistant', 'content': output})
 
-    def query_player(self, query, memory_context=None, *, force_answer=False):
+    def query_player(self, query, memory_context=None, *, force_answer=False, review=False):
         self.add_query(query)
         history = self.mess_list
         receipt = None
@@ -27,7 +27,9 @@ class Player:
                        'system_messages': sum(m['role'] == 'system' for m in history),
                        'memo_characters': len(memory_context), 'status': 'attempted'}
             self.memory_deliveries.append(receipt)
-        if self.selector and not force_answer:
+        if review and force_answer:
+            out = self.api_func(history, reasoning_effort='high', request_purpose='final_review')
+        elif self.selector and not force_answer:
             if memory_context is None:
                 out = self.selector.select(self.api_func, history)
             else:
