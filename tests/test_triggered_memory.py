@@ -1,13 +1,24 @@
-﻿import json
+import json
 import unittest
 from unittest.mock import Mock
+from types import SimpleNamespace
 
 from src.correction_v32 import Correction
-from src.memory_working_mechanism import TriggeredMemory
+from src.memory_working_mechanism import TriggeredMemory, streak_class
 from src.player import Player
 
 
 class TriggeredMemoryTests(unittest.TestCase):
+    def test_pilot_limits_are_opt_in(self):
+        data = dict(contrast='x'*181, hypotheses=[], open_questions=[])
+        pilot = streak_class(SimpleNamespace(streak_v1=True))(None, 'story')
+        current = streak_class(SimpleNamespace())(None, 'story')
+        self.assertNotEqual(pilot.version, current.version)
+        self.assertEqual(pilot.evidence_limit, 4)
+        with self.assertRaises(ValueError):
+            pilot._validate(data)
+        self.assertEqual(current._validate(data), data)
+
     def test_schedule_and_budget(self):
         writer = Mock(return_value=json.dumps(dict(contrast="", hypotheses=[], open_questions=[])))
         memory = TriggeredMemory(writer, "story")

@@ -4,7 +4,7 @@ import json
 import os
 import re
 from pathlib import Path
-from src.memory_working_mechanism import MEMORY_VERSION, WorkingMechanismMemory, TriggeredMemory
+from src.memory_working_mechanism import MEMORY_VERSION, WorkingMechanismMemory, streak_class
 from chat_api.compatible import REQUESTS, USAGE, load_env
 from src.host import Host
 from src import question_selection as selection
@@ -143,7 +143,7 @@ def play(item, template, args, *, fork=None):
     if mode != 'none':
         if args.language != 'Chinese' or args.clues_mode != 'zero' or player.selector or (fork and mode != 'on_streak'):
             raise ValueError('Working memory requires Chinese zero clues without ranking or full-memory replay')
-        memory_class = TriggeredMemory if mode == 'on_streak' else WorkingMechanismMemory
+        memory_class = streak_class(args) if mode == 'on_streak' else WorkingMechanismMemory
         memory = memory_class(None if args.offline else host.host_api, item['question'], [], args.language)
         memory.budget = args.max_turns
         memory.initialize()
@@ -269,6 +269,7 @@ def main(argv=None):
     parser.add_argument('--offline', action='store_true', help='仅验证流程，不调用模型')
     parser.add_argument('--skip-eval', action='store_true', help='跳过额外的线索覆盖率评测调用')
     parser.add_argument('--memory-mode', choices=['none', 'mechanism_working', 'on_streak'], default='none')
+    parser.add_argument('--streak-v1', action='store_true', help='Use the original 23-puzzle memory validation limits')
     parser.add_argument('--puzzle-ids', type=int, nargs='+')
     parser.add_argument('--output', type=Path)
     modes = parser.add_mutually_exclusive_group()
@@ -278,6 +279,8 @@ def main(argv=None):
     parser.add_argument('--num-candidates', type=positive, default=None)
     parser.add_argument('--selection-version', type=int, choices=[1, 2, 3], default=1)
     args = parser.parse_args(argv)
+    if args.streak_v1 and args.memory_mode != 'on_streak':
+        parser.error('--streak-v1 requires --memory-mode on_streak')
     if args.review_final and (args.language != 'Chinese' or args.clues_mode != 'zero' or args.memory_mode == 'mechanism_working'):
         parser.error('Final review requires Chinese zero clues with optional on_streak memory')
     if args.memory_mode != 'none':
@@ -330,8 +333,8 @@ def main(argv=None):
     if args.adaptive_correction:
         suffix = '_adaptive_v32'
     if args.memory_mode != 'none':
-        suffix += '_' + args.memory_mode
-        config.update(memory_mode=args.memory_mode, memory_version=TriggeredMemory.version if args.memory_mode == 'on_streak' else MEMORY_VERSION)
+        suffix += '_' + args.memory_mode + ('_v1' if args.streak_v1 else '')
+        config.update(memory_mode=args.memory_mode, memory_version=streak_class(args).version if args.memory_mode == 'on_streak' else MEMORY_VERSION)
     if args.review_final:
         suffix += '_review_final'
         config.update(review_final='v1', final_effort='high')

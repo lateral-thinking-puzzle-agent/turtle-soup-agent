@@ -143,3 +143,14 @@ class TriggeredMemory(WorkingMechanismMemory):
             start = self.turn + 1
             self.update_turns = tuple(range(start, min(start + 15, self.budget), 5))
         super().observe(question, response)
+
+
+class PilotTriggeredMemory(TriggeredMemory):
+    """Original validation bounds used in the 23-puzzle paired experiment."""
+    contrast_limit = WorkingMechanismMemory.contrast_limit
+    evidence_limit = WorkingMechanismMemory.evidence_limit
+    version = MEMORY_VERSION
+
+
+def streak_class(args):
+    return PilotTriggeredMemory if getattr(args, 'streak_v1', False) else TriggeredMemory

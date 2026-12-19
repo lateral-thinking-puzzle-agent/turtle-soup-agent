@@ -39,9 +39,12 @@ def main(argv=None):
     modes.add_argument("--control", action="store_true", help="Resume with unmodified player")
     modes.add_argument("--memory-only", action="store_true",
                      help="Resume with streak-triggered memory instead of candidate voting")
+    cli.add_argument("--streak-v1", action="store_true", help="Use original memory limits with --memory-only")
     cli.add_argument("--allow-provider-change", action="store_true",
                      help="Allow different API endpoints and record both providers")
     args = cli.parse_args(argv)
+    if args.streak_v1 and not args.memory_only:
+        cli.error("--streak-v1 requires --memory-only")
     args.memory_mode = "on_streak" if args.memory_only else "none"
     load_env()
     args.player, args.host, args.language = "gpt35", "gpt4", "Chinese"
@@ -72,9 +75,9 @@ def main(argv=None):
                       correction_effort="high", num_candidates=3,
                       baseline_sha256=hashlib.sha256(args.baseline.read_bytes()).hexdigest())
     if args.memory_only:
-        from src.memory_working_mechanism import STREAK_VERSION
+        from src.memory_working_mechanism import streak_class
         run_config = dict(config, offline=args.offline, memory_mode=args.memory_mode,
-                          memory_version=STREAK_VERSION, baseline_sha256=run_config["baseline_sha256"])
+                          memory_version=streak_class(args).version, baseline_sha256=run_config["baseline_sha256"])
     if args.control:
         run_config = dict(config, offline=args.offline, memory_mode="none", replay_control=True,
                           baseline_sha256=run_config["baseline_sha256"])

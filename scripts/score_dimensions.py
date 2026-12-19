@@ -1,4 +1,4 @@
-﻿"""Exploratory scoring of free-text answers, adapted from TurtleSoup-Bench §4.4."""
+"""Exploratory scoring of free-text answers, adapted from TurtleSoup-Bench §4.4."""
 import argparse
 import csv
 import hashlib
@@ -49,11 +49,14 @@ def calibrate(x):
 
 def measure(key, live):
     name = f'id_{key}.json'
-    c, = load_file(FOLDERS[0] / name)
+    control_path = FOLDERS[0] / name
+    c, = load_file(control_path)
+    r = reviewed(control_path, c, FOLDERS[2])
     path = FOLDERS[1] / name
     m, = load_file(path)
     b = reviewed(path, m, FOLDERS[3])
-    if c['answer'] != b['answer'] or not c['valid'] or not b['valid']:
+    if any(x['answer'] != c['answer'] or not x['valid'] or x['id'] != key
+           or x['offline'] or not x['final_answer'] for x in (c, r, m, b)):
         raise ValueError(key)
     truth = dict(truth=c['answer'])
     points = judge(POINTS, truth, c['config'], live)
@@ -62,7 +65,7 @@ def measure(key, live):
         if not isinstance(values, list) or not 1 <= len(values) <= limit or not all(
                 isinstance(x, str) and x.strip() for x in values):
             raise ValueError(points)
-    for mode, row in [('control', c), ('combined', b)]:
+    for mode, row in [('control', c), ('review', r), ('memory', m), ('combined', b)]:
         scores = judge(MATCH, dict(**truth, rubric=points, response=row['final_answer']), c['config'], live)
         result = {}
         for field in ('logic', 'details'):
@@ -90,5 +93,5 @@ if __name__ == '__main__':
             writer = csv.DictWriter(f, fieldnames=rows[0])
             writer.writeheader()
             writer.writerows(rows)
-        for mode in ('control', 'combined'):
+        for mode in ('control', 'review', 'memory', 'combined'):
             print(mode, {k: mean(r[k] for r in rows if r['mode'] == mode) for k in list(rows[0])[2:]})

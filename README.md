@@ -1,4 +1,21 @@
-# 海龟汤推理 Agent · LatEval 与 V3.2 按需纠偏
+# 海龟汤推理 · 按需工作记忆与交卷复核
+
+提交方案在首次连续五次否定且仍有提问机会时启动工作记忆，每隔五问更新一次，最多三次。触发后用完预算的玩家在交卷时做一次高强度复核。提前交卷保持原样。该组合不启用候选投票。无参数运行仍保留普通 Baseline。
+
+[四组配对结果与成本](docs/paired-metrics-r1.md)记录了相同的 23 道触发题，来自中文前 50 题。组合组均分 2.65/5，满分 8/23。没有在全部 50 题上重新运行组合方案。
+
+```powershell
+# 从随仓库提供的逐题 CSV 复算指标与配对区间，无需密钥
+python -m scripts.workflow_summary
+# 离线检查组合入口
+python -m src.game --memory-mode on_streak --streak-v1 --review-final --offline --number_control 2
+# 运行测试
+python -m unittest discover -s tests
+```
+
+在线从头运行需配置 .env 并去掉 --offline，会产生费用。--streak-v1 使用本次历史实验的校验上限（180 字、每项 4 个引用），省略该选项使用放宽版。复现配对续跑时，对记忆组加入 --memory-only --streak-v1，然后运行 scripts.replay_final。完整日志仅在本地保存。下文介绍独立的 V3.2 实验及其他运行方式。
+
+## LatEval 与 V3.2 按需纠偏
 
 项目基于 [THUKElab/LatEval](https://github.com/THUKElab/LatEval)，包含双语题库、原始游戏提示词、API 适配和评测工具。来源与修改范围见 [上游说明](docs/UPSTREAM.md)。
 
